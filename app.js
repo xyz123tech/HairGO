@@ -15,8 +15,8 @@
 
   const $ = (selector) => document.querySelector(selector);
   const ui = {
-    adminToggle: $('#adminToggle'), adminPanel: $('#adminPanel'), closeAdmin: $('#closeAdmin'),
-    loginCard: $('#loginCard'), workspace: $('#workspace'), loginForm: $('#loginForm'),
+    adminToggle: $('#adminToggle'), signupToggle: $('#signupToggle'), adminPanel: $('#adminPanel'), closeAdmin: $('#closeAdmin'),
+    loginCard: $('#loginCard'), workspace: $('#workspace'), loginForm: $('#loginForm'), signupForm: $('#signupForm'), accountCard: $('#accountCard'), accountMessage: $('#accountMessage'), accountSignOut: $('#accountSignOut'), signupEmail: $('#signupEmail'), signupPassword: $('#signupPassword'), signupButton: $('#signupButton'),
     loginEmail: $('#adminEmail'), loginPassword: $('#adminPassword'), loginButton: $('#loginButton'),
     loginMessage: $('#loginMessage'), uploadForm: $('#uploadForm'), uploadButton: $('#uploadButton'),
     uploadMessage: $('#uploadMessage'), signedInEmail: $('#signedInEmail'), signOutButton: $('#signOutButton'),
@@ -154,7 +154,9 @@
 
   function setAdminUI(user) {
     isAdmin = Boolean(user && allowedEmail(user.email));
-    ui.loginCard.hidden = isAdmin;
+    ui.loginCard.hidden = isAdmin || Boolean(user);
+    ui.accountCard.hidden = isAdmin || !user;
+    if (user && !isAdmin) ui.accountMessage.textContent = `You are signed in as ${user.email}. Your account does not have admin access.`;
     ui.workspace.hidden = !isAdmin;
     if (isAdmin) {
       ui.signedInEmail.textContent = user.email;
@@ -189,7 +191,7 @@
     ui.loginButton.innerHTML = 'Signing in…';
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     ui.loginButton.disabled = false;
-    ui.loginButton.innerHTML = 'Sign in <span>→</span>';
+    ui.loginButton.innerHTML = 'Log in <span>→</span>';
     if (error) {
       showMessage(ui.loginMessage, error.message, true);
       return;
@@ -203,6 +205,29 @@
     showMessage(ui.loginMessage, 'Signed in successfully.');
     setAdminUI(data.user);
     await loadStyles();
+  }
+
+  async function signUp(event) {
+    event.preventDefault();
+    showMessage(ui.loginMessage, '');
+    const email = ui.signupEmail.value.trim().toLowerCase();
+    const password = ui.signupPassword.value;
+    ui.signupButton.disabled = true;
+    ui.signupButton.textContent = 'Creating account…';
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    ui.signupButton.disabled = false;
+    ui.signupButton.innerHTML = 'Sign up <span>→</span>';
+    if (error) {
+      showMessage(ui.loginMessage, error.message, true);
+      return;
+    }
+    ui.signupForm.reset();
+    if (data.session && data.user) {
+      showMessage(ui.loginMessage, 'Account created successfully. You are now signed in.');
+      setAdminUI(data.user);
+    } else {
+      showMessage(ui.loginMessage, 'Account created. Check your email to confirm it, then log in.');
+    }
   }
 
   async function signOut() {
@@ -307,8 +332,11 @@
   function initialise() {
     $('#year').textContent = new Date().getFullYear();
     ui.adminToggle.addEventListener('click', openAdminPanel);
+    ui.signupToggle.addEventListener('click', openAdminPanel);
     ui.closeAdmin.addEventListener('click', closeAdminPanel);
     ui.loginForm.addEventListener('submit', signIn);
+    ui.signupForm.addEventListener('submit', signUp);
+    ui.accountSignOut.addEventListener('click', signOut);
     ui.uploadForm.addEventListener('submit', uploadStyle);
     ui.signOutButton.addEventListener('click', signOut);
     ui.search.addEventListener('input', () => renderGrid(allStyles));
