@@ -22,7 +22,7 @@
     <nav class="header-nav" aria-label="Main navigation">
       <a href="#top10">Explore</a>
       <a href="#best">Best look</a>
-      <button class="admin-open" id="adminToggle" type="button"><span class="lock-icon">▣</span> Admin login</button>
+      <button class="admin-open" id="adminToggle" type="button">Log in</button><button class="admin-open" id="signupToggle" type="button">Sign up</button>
     </nav>
   </header>
 
@@ -92,14 +92,25 @@
     </div>
 
     <div class="admin-login-card" id="loginCard">
-      <div class="admin-card-title"><span class="admin-icon">⌑</span><div><h3>Admin sign in</h3><p>Only approved HairGO accounts can upload content.</p></div></div>
+      <div class="admin-card-title"><span class="admin-icon">⌑</span><div><h3>Welcome to HairGO</h3><p>Log in or create a free account to get started.</p></div></div>
       <form id="loginForm" class="login-form">
+        <h3>Log in</h3>
         <label>Email address<input id="adminEmail" type="email" autocomplete="username" placeholder="you@example.com" required></label>
         <label>Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password" required></label>
-        <button class="dark-button" id="loginButton" type="submit">Sign in <span>→</span></button>
-        <p class="form-message" id="loginMessage" role="status"></p>
+        <button class="dark-button" id="loginButton" type="submit">Log in <span>→</span></button>
       </form>
-      <p class="security-note">Access is limited to the two approved Gmail accounts. There is no public sign-up.</p>
+      <form id="signupForm" class="login-form">
+        <h3>Create account</h3>
+        <label>Email address<input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="signupPassword" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required></label>
+        <button class="dark-button" id="signupButton" type="submit">Sign up <span>→</span></button>
+      </form>
+      <div id="accountCard" hidden>
+        <p id="accountMessage" role="status"></p>
+        <button class="text-button" id="accountSignOut" type="button">Sign out ↗</button>
+      </div>
+      <p class="form-message" id="loginMessage" role="status"></p>
+      <p class="security-note">Everyone can create an account. Admin tools are only available to approved HairGO accounts.</p>
     </div>
 
     <div class="admin-workspace" id="workspace" hidden>
