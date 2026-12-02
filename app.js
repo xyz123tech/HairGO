@@ -183,10 +183,6 @@
     showMessage(ui.loginMessage, '');
     const email = ui.loginEmail.value.trim().toLowerCase();
     const password = ui.loginPassword.value;
-    if (!allowedEmail(email)) {
-      showMessage(ui.loginMessage, 'This email is not on the HairGO admin list.', true);
-      return;
-    }
     ui.loginButton.disabled = true;
     ui.loginButton.innerHTML = 'Signing in…';
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
@@ -194,11 +190,6 @@
     ui.loginButton.innerHTML = 'Log in <span>→</span>';
     if (error) {
       showMessage(ui.loginMessage, error.message, true);
-      return;
-    }
-    if (!allowedEmail(data.user?.email)) {
-      await supabase.auth.signOut();
-      showMessage(ui.loginMessage, 'This account is not approved for HairGO admin access.', true);
       return;
     }
     ui.loginPassword.value = '';
