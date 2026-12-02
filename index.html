@@ -3,91 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf8">
-  <meta name="description" content="Discover hairstyle inspiration, explore beautiful looks, and save your favourite HairGO styles.">
-  <title>HairGO — Hairstyle inspiration</title>
+  <meta name="theme-color" content="#171411">
+  <meta name="description" content="Discover trending hairstyles, find your next look, and explore the HairGO top 10.">
+  <title>HairGO — Find your next look</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="announcement"><span class="announcement-dot"></span> YOUR STYLE, YOUR SIGNATURE</div>
+
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="HairGO home"><span class="brand-mark">H</span><span class="brand-word">Hair<span>GO</span></span></a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="active" href="#explore">Explore</a>
-      <a href="#best">Editor's pick</a>
+    <a class="brand" href="#top" aria-label="HairGO home">
+      <span class="brand-mark">H</span>
+      <span>Hair<span class="brand-accent">GO</span><small>THE HAIR EDIT</small></span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#top10">Explore</a>
+      <a href="#best">Best look</a>
+      <button class="admin-open" id="adminToggle" type="button"><span class="lock-icon">▣</span> Admin login</button>
     </nav>
-    <div class="header-actions">
-      <button class="saved-nav" id="savedToggle" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Saved <span class="saved-count" id="savedCount">0</span></button>
-      <button class="admin-open" id="adminToggle" type="button" aria-expanded="false">♙ Admin</button>
-    </div>
   </header>
 
   <main id="top">
-    <section class="intro" id="explore">
-      <div>
-        <p class="eyebrow"><span></span> YOUR HAIR INSPIRATION BOARD</p>
-        <h1>Find your next<br><em>hair era.</em></h1>
-        <p class="intro-text">Fresh cuts, pretty styles and ideas worth saving. Discover your vibe and find a look to show your stylist.</p>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE INSPIRATION GOES A LONG WAY</p>
+        <h1>Find the look<br>that feels <em>like you.</em></h1>
+        <p class="hero-description">Your daily dose of hair inspiration. Explore the top 10 hairstyles, discover fresh ideas, and save your next salon look.</p>
+        <a class="primary-link" href="#top10">Explore hairstyles <span>↗</span></a>
       </div>
-      <div class="intro-stamp" aria-hidden="true"><span>✳</span><b>GOOD HAIR<br>STARTS HERE</b></div>
+      <div class="hero-art" aria-label="HairGO editorial decoration">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-monogram">H<span>G</span></div>
+        <div class="hero-stamp">GOOD HAIR<br>GOOD MOOD</div>
+        <div class="hero-caption">THE BEAUTY OF<br>BEING YOU.</div>
+      </div>
+      <div class="hero-bottom"><span>01 / DISCOVER</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
-    <section class="discovery-tools" aria-label="Find hairstyles">
-      <label class="search-box" for="searchInput"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search hairstyles, cuts, curls, braids..." autocomplete="off"><kbd>/</kbd></label>
-      <div class="category-row" id="categoryFilters" aria-label="Filter by category"></div>
+    <section class="search-section" aria-label="Search hairstyles">
+      <div class="search-heading">
+        <div><p class="eyebrow">YOUR NEXT LOOK STARTS HERE</p><h2>What are you looking for?</h2></div>
+        <p>Search by hairstyle or category</p>
+      </div>
+      <label class="search-box" for="searchInput">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Try ‘curly’, ‘bob’, ‘wedding’..." autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="category-row" id="categoryFilters" aria-label="Filter by category">
+        <button class="category-chip active" type="button" data-category="all">All styles</button>
+      </div>
     </section>
 
     <section class="best-section" id="best">
-      <div class="section-heading"><div><span class="section-kicker">HAND-PICKED FOR YOU</span><h2>HairGO <em>favourite</em></h2></div><span class="heading-spark">✳</span></div>
-      <div id="bestContent" class="best-content"><div class="best-placeholder"><span>✳</span><div><strong>Your next favourite look could be here.</strong><p>Our editors will feature their favourite hairstyle in this spot.</p></div></div></div>
+      <div class="section-topline"><span class="section-number">01</span><span class="eyebrow">THE EDITOR’S PICK</span><span class="topline-rule"></span></div>
+      <div class="best-layout" id="bestContent">
+        <div class="best-placeholder"><span class="placeholder-spark">✳</span><p>Your best hairstyle will appear here.</p><small>Our admin team can choose the featured look.</small></div>
+      </div>
     </section>
 
-    <section class="gallery-section" id="gallery">
-      <div class="gallery-heading"><div><span class="section-kicker">SCROLL · DISCOVER · SAVE</span><h2>Explore <em>the looks.</em></h2></div><div class="gallery-meta"><span id="resultCount">0 styles</span><i></i><span>Updated by HairGO</span></div></div>
-      <div class="pin-grid" id="hairstyleGrid"><div class="empty-state"><span>✳</span><h3>Your inspiration board is ready.</h3><p>Hairstyle photos and videos uploaded by HairGO admins will appear here.</p></div></div>
-      <p class="no-results" id="noResults" hidden>No looks found. Try another word or category.</p>
+    <section class="top10-section" id="top10">
+      <div class="section-topline"><span class="section-number">02</span><span class="eyebrow">THE HAIRGO LIST</span><span class="topline-rule"></span><span class="list-note">UPDATED BY OUR EDITORS</span></div>
+      <div class="list-heading">
+        <div><h2>Top 10 <em>hairstyles.</em></h2><p>The looks everyone’s talking about.</p></div>
+        <span class="result-count" id="resultCount">0 STYLES</span>
+      </div>
+      <div class="hair-grid" id="hairstyleGrid">
+        <div class="empty-state"><span>✳</span><h3>The style edit is on its way.</h3><p>Hairstyles uploaded by the HairGO admins will show up here.</p></div>
+      </div>
+      <p class="no-results" id="noResults" hidden>No hairstyles match your search. Try another category or keyword.</p>
     </section>
-    <section class="bottom-note"><span>♡</span><p>Your hair. Your mood. Your kind of beautiful.</p><b>THE HAIRGO EDIT</b></section>
+
+    <section class="quote-band">
+      <span class="quote-mark">“</span>
+      <p>Life isn’t perfect, but your hair can be.</p>
+      <span class="quote-credit">— THE HAIRGO MOOD</span>
+    </section>
   </main>
 
   <section class="admin-panel" id="adminPanel" hidden aria-label="HairGO admin panel">
-    <div class="admin-panel-head"><div><p class="eyebrow">PRIVATE AREA</p><h2>HairGO <em>Studio.</em></h2><p>Upload new inspiration and manage the public gallery.</p></div><button class="text-button" id="closeAdmin" type="button">✕ Close</button></div>
+    <div class="admin-panel-head">
+      <div><p class="eyebrow">PRIVATE AREA</p><h2>HairGO <em>Studio.</em></h2><p class="admin-subtitle">Manage the hairstyles shown on your website.</p></div>
+      <button class="text-button" id="closeAdmin" type="button" aria-label="Close admin panel">✕ Close</button>
+    </div>
+
     <div class="admin-login-card" id="loginCard">
-      <div class="admin-card-title"><span>⌑</span><div><h3>Admin sign in</h3><p>Only approved HairGO accounts can upload content.</p></div></div>
+      <div class="admin-card-title"><span class="admin-icon">⌑</span><div><h3>Admin sign in</h3><p>Only approved HairGO accounts can upload content.</p></div></div>
       <form id="loginForm" class="login-form">
         <label>Email address<input id="adminEmail" type="email" autocomplete="username" placeholder="you@example.com" required></label>
         <label>Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password" required></label>
         <button class="dark-button" id="loginButton" type="submit">Sign in <span>→</span></button>
         <p class="form-message" id="loginMessage" role="status"></p>
       </form>
-      <p class="security-note">Approved accounts: uk7186979@gmail.com and xyz970440@gmail.com. There is no public sign-up.</p>
+      <p class="security-note">Access is limited to the two approved Gmail accounts. There is no public sign-up.</p>
     </div>
+
     <div class="admin-workspace" id="workspace" hidden>
       <div class="workspace-bar"><p>Signed in as <strong id="signedInEmail"></strong></p><button class="text-button" id="signOutButton" type="button">Sign out ↗</button></div>
       <div class="upload-card">
-        <div class="upload-intro"><span>＋</span><div><h3>Add a hairstyle pin</h3><p>Upload a photo or video. It will appear in the public HairGO inspiration feed.</p></div></div>
+        <div class="upload-intro"><span class="upload-icon">＋</span><div><h3>Add a hairstyle</h3><p>Upload a photo or a short video to the HairGO gallery.</p></div></div>
         <form id="uploadForm" class="upload-form">
           <div class="form-grid">
             <label>Hairstyle name<input id="styleTitle" type="text" maxlength="90" placeholder="e.g. Soft layered bob" required></label>
-            <label>Category<input id="styleCategory" type="text" maxlength="50" list="categorySuggestions" placeholder="e.g. Curly, Bridal, Short hair" required><datalist id="categorySuggestions"><option>Curly</option><option>Wavy</option><option>Straight</option><option>Short hair</option><option>Long hair</option><option>Layers</option><option>Braids</option><option>Bangs</option><option>Bridal</option></datalist></label>
-            <label>Display rank<input id="styleRank" type="number" min="1" max="100" value="10" required><small>Lower rank numbers appear first.</small></label>
+            <label>Category<input id="styleCategory" type="text" maxlength="50" placeholder="e.g. Short hair, Curly, Bridal" required></label>
+            <label>Display rank<input id="styleRank" type="number" min="1" max="100" value="10" required><small>1 appears first in the Top 10 list.</small></label>
             <label class="file-field">Photo or video<input id="styleFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" required><small>JPG, PNG, WEBP, GIF, MP4, WEBM or MOV · max 50 MB</small></label>
             <label class="full-field">Short description<textarea id="styleDescription" maxlength="300" rows="3" placeholder="What makes this hairstyle special?"></textarea></label>
           </div>
-          <label class="best-check"><input id="styleIsBest" type="checkbox"><span>✦ Feature this as the HairGO favourite</span></label>
-          <button class="dark-button upload-button" id="uploadButton" type="submit">Publish hairstyle <span>↑</span></button>
+          <label class="best-check"><input id="styleIsBest" type="checkbox"><span>✦ Set this as the Best Hairstyle on the homepage</span></label>
+          <button class="dark-button upload-button" id="uploadButton" type="submit">Upload hairstyle <span>↑</span></button>
           <p class="form-message" id="uploadMessage" role="status"></p>
         </form>
       </div>
-      <div class="manage-card"><div class="manage-heading"><h3>Published pins</h3><span id="adminStyleCount">0 items</span></div><div id="adminStyleList" class="admin-style-list"><p class="muted">No hairstyles uploaded yet.</p></div></div>
+      <div class="manage-card"><div class="manage-heading"><h3>Published styles</h3><span id="adminStyleCount">0 items</span></div><div id="adminStyleList" class="admin-style-list"><p class="muted">No hairstyles uploaded yet.</p></div></div>
     </div>
   </section>
 
-  <dialog class="style-dialog" id="styleDialog" aria-labelledby="dialogTitle"><button class="dialog-close" id="dialogClose" type="button" aria-label="Close details">✕</button><div id="dialogContent"></div></dialog>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top"><span class="brand-mark">H</span><span>Hair<span class="brand-accent">GO</span><small>THE HAIR EDIT</small></span></a>
+    <p>Made for every version of you.</p>
+    <span>© <span id="year"></span> HAIRGO</span>
+  </footer>
 
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">H</span><span class="brand-word">Hair<span>GO</span></span></a><p>Made for every version of you.</p><span>© <span id="year"></span> HAIRGO</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="app.js"></script>
