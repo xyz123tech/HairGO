@@ -38,7 +38,7 @@ $$;
 insert into public.boards (name, slug, description, is_published)
 select
   min(trim(h.category)) as name,
-  trim(both '-' from regexp_replace(lower(trim(h.category)), '[^a-z0-9]+', '-', 'g'))
+  coalesce(nullif(trim(both '-' from regexp_replace(lower(trim(h.category)), '[^a-z0-9]+', '-', 'g')), ''), 'board')
     || '-' || substr(md5(lower(trim(h.category))), 1, 6) as slug,
   'A HairGO collection for ' || min(trim(h.category)) || '.' as description,
   true
