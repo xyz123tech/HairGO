@@ -20,7 +20,7 @@
     workspace: $('#workspace'), uploadForm: $('#uploadForm'), uploadButton: $('#uploadButton'),
     uploadMessage: $('#uploadMessage'), signedInEmail: $('#signedInEmail'), signOutButton: $('#signOutButton'),
     search: $('#searchInput'), categoryFilters: $('#categoryFilters'), grid: $('#hairstyleGrid'),
-    bestContent: $('#bestContent'), resultCount: $('#resultCount'), noResults: $('#noResults'),
+    resultCount: $('#resultCount'), noResults: $('#noResults'),
     adminStyleList: $('#adminStyleList'), adminStyleCount: $('#adminStyleCount')
   };
 
@@ -54,22 +54,6 @@
       return `<video class="${extraClass}" src="${url}" controls muted playsinline preload="metadata"></video>`;
     }
     return `<img class="${extraClass}" src="${url}" alt="${escapeHTML(style.title)}" loading="lazy">`;
-  }
-
-  function renderBest(styles) {
-    const best = styles.find((style) => style.is_best) || styles[0];
-    if (!best) {
-      ui.bestContent.innerHTML = `<div class="best-placeholder"><span class="placeholder-spark">✳</span><p>Your best hairstyle will appear here.</p><small>Our admin team can choose the featured look.</small></div>`;
-      return;
-    }
-    ui.bestContent.innerHTML = `
-      <div class="best-media">${mediaMarkup(best)}</div>
-      <div class="best-copy">
-        <span class="featured-label">✦ THE HAIRGO FAVOURITE</span>
-        <h3>${escapeHTML(best.title)}</h3>
-        <p>${escapeHTML(best.description || 'A look worth saving for your next salon visit.')}</p>
-        <span class="best-meta">${escapeHTML(best.category)} · ${best.is_best ? 'EDITOR’S PICK' : 'TOP RATED LOOK'}</span>
-      </div>`;
   }
 
   function renderGrid(styles) {
@@ -131,7 +115,6 @@
 
   function renderAll() {
     const sorted = [...allStyles].sort((a, b) => Number(a.rank) - Number(b.rank) || new Date(b.created_at) - new Date(a.created_at));
-    renderBest(sorted);
     renderGrid(sorted);
     renderCategoryFilters(sorted);
     if (isAdmin) renderAdminList(sorted);
