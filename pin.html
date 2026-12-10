@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="View this hairstyle pin on HairGO.">
+  <title>HairGO Pin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="Glossy%20HairGO%20Neon%20Logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="detail-header">
+    <a class="brand" href="index.html" aria-label="HairGO home"><img class="brand-image" src="Glossy%20HairGO%20Neon%20Logo.png" alt="HairGO"></a>
+    <nav class="detail-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#boards">Boards</a>
+      <a href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
+    </nav>
+  </header>
+
+  <main class="detail-main">
+    <p class="detail-breadcrumb"><a href="index.html">Home</a> / <a href="index.html#boards">Boards</a> / <a id="pinBoardBreadcrumb" href="index.html#boards">Board</a> / <span>Pin</span></p>
+    <div class="pin-detail-layout">
+      <aside class="ad-rail" aria-label="Advertisement space"><div class="ad-reserved"></div></aside>
+      <div class="pin-image-panel" id="pinImagePanel"><div class="detail-empty">Loading pin…</div></div>
+      <section class="pin-information">
+        <p class="eyebrow">HAIRGO PIN</p>
+        <h1 id="pinTitle">Loading…</h1>
+        <p id="pinDescription"></p>
+        <table class="pin-meta-table">
+          <tbody>
+            <tr><th>Board</th><td id="pinBoardName">—</td></tr>
+            <tr><th>Category</th><td id="pinCategory">—</td></tr>
+            <tr><th>Added</th><td id="pinDate">—</td></tr>
+          </tbody>
+        </table>
+        <a class="pin-board-link" id="pinBoardLink" href="index.html#boards">Open this board ↗</a>
+        <div class="pin-toc" style="position:static;max-height:340px;margin:0 0 20px">
+          <h2>BOARD CONTENTS</h2>
+          <ol id="pinBoardToc"><li><a href="index.html#boards">Loading titles…</a></li></ol>
+        </div>
+        <p class="eyebrow">UNIQUE PIN LINK</p>
+        <div class="pin-url-row">
+          <input id="pinPermalink" type="text" readonly aria-label="Unique pin link">
+          <button id="copyPinLink" type="button">Copy link</button>
+        </div>
+        <p id="pinStatus" class="form-message" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="detail-footer">
+    <p>HairGO · Find your next look.</p>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="contact.html">Contact Us</a>
+      <a class="footer-pinterest" href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
+    </nav>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="pin.js"></script>
+</body>
+</html>
