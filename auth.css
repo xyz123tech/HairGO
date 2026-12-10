@@ -43,3 +43,15 @@
 .auth-signout{margin-top:15px;border:0;background:transparent;color:#777;text-decoration:underline;font-size:11px;cursor:pointer}
 @media(max-width:800px){.auth-main{grid-template-columns:minmax(0,470px);gap:25px;padding:32px 18px}.auth-aside{min-height:190px;padding:28px}.auth-aside:before{width:230px;height:230px}.auth-aside:after{width:170px;height:170px}.aside-mark{font-size:45px}.auth-aside p{font-size:24px;margin:9px 0 12px}}
 @media(max-width:520px){.auth-header{height:70px;padding:0 16px}.auth-header .brand{font-size:20px}.auth-header .brand-mark{width:33px;height:33px}.back-home{font-size:10px}.auth-card{padding:28px 21px;border-radius:17px}.auth-main{padding:26px 14px}.auth-aside{border-radius:17px}}
+
+.auth-header .brand-image{
+  display:block;
+  width:auto;
+  height:48px;
+  max-width:min(210px,40vw);
+  object-fit:contain;
+  object-position:left center;
+}
+@media(max-width:520px){
+  .auth-header .brand-image{height:42px;max-width:160px}
+}
