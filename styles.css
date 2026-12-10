@@ -300,3 +300,7 @@ body{background:#f8f8f8;color:#222}
 .pin-information .pin-toc{margin-top:18px}
 .pin-url-row button:hover{background:#e60023}
 @media(max-width:760px){.ad-reserved{min-height:180px}}
+
+.upload-form select{width:100%;min-height:42px;border:1px solid #ded6cd;background:#fffdfa;padding:10px 13px;color:var(--ink);font-size:11px;font-weight:400;outline:0}
+.upload-form select:focus{border-color:#aa8568}
+.upload-form select:disabled{background:#f4f2ef;color:#999;cursor:not-allowed}
