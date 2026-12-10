@@ -92,14 +92,16 @@
 
     ui.grid.innerHTML = topTen.map((style, index) => `
       <article class="style-card">
-        <div class="style-media">
-          ${mediaMarkup(style)}
-          <span class="style-rank">NO. ${String(index + 1).padStart(2, '0')}</span>
-          ${style.is_best ? '<span class="style-best">BEST LOOK ✦</span>' : ''}
-        </div>
+        <a class="style-media-link" href="pin.html?id=${encodeURIComponent(style.id)}" aria-label="Open ${escapeHTML(style.title)}">
+          <div class="style-media">
+            ${mediaMarkup(style)}
+            <span class="style-rank">NO. ${String(index + 1).padStart(2, '0')}</span>
+            ${style.is_best ? '<span class="style-best">BEST LOOK ✦</span>' : ''}
+          </div>
+        </a>
         <div class="style-info">
           <span class="style-category">${escapeHTML(style.category)}</span>
-          <h3>${escapeHTML(style.title)}</h3>
+          <h3><a href="pin.html?id=${encodeURIComponent(style.id)}">${escapeHTML(style.title)}</a></h3>
           <p>${escapeHTML(style.description || 'A fresh HairGO look to inspire your next style.')}</p>
           ${isAdmin ? `<button class="admin-delete" type="button" data-delete="${escapeHTML(style.id)}">Delete style ×</button>` : ''}
         </div>
