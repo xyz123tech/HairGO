@@ -68,15 +68,18 @@
     }
     list.innerHTML = boards.map((b) => {
       const n = pins.filter((p) => p.board_id === b.id).length;
-      const action = n === 0
-        ? '<button type="button" data-board-delete="' + escapeHTML(b.id) + '">Delete</button>'
-        : '<span class="muted">In use</span>';
+      const action = admin
+        ? '<button type="button" data-board-delete="' + escapeHTML(b.id) + '">Delete board ×</button>'
+        : '';
       return '<div class="admin-board-row"><div><strong>' + escapeHTML(b.name) + '</strong><small>' +
         n + ' pins · <a href="board.html?slug=' + encodeURIComponent(b.slug) + '" target="_blank" rel="noopener">Open board ↗</a></small></div>' +
         action + '</div>';
     }).join('');
   }
   async function load() {
+    const { data: sessionData } = await db.auth.getSession();
+    const user = sessionData.session && sessionData.session.user;
+    admin = Boolean(user && ADMINS.includes(String(user.email || '').trim().toLowerCase()));
     const [boardResult, pinResult] = await Promise.all([
       db.from('boards').select('id,name,slug,description,is_published,created_at').eq('is_published', true).order('name'),
       db.from('hairstyles').select('id,title,category,description,media_path,media_type,board_id,rank,created_at').eq('is_published', true).order('rank').order('created_at', {ascending:false}).limit(500)
@@ -124,17 +127,51 @@
     await load();
   }
   async function deleteBoard(id) {
-    const b = boards.find((item) => item.id === id);
-    if (!b) return;
-    if (pins.some((p) => p.board_id === id)) {
-      window.alert('Delete or move the pins in this board before deleting it.');
+    if (!admin) {
+      window.alert('Only approved HairGO admins can delete boards.');
       return;
     }
-    if (!window.confirm('Delete the empty board "' + b.name + '"?')) return;
-    const { error } = await db.from('boards').delete().eq('id', id);
-    if (error) {
-      window.alert('Could not delete board: ' + error.message);
+    const b = boards.find((item) => item.id === id);
+    if (!b) return;
+    const boardPins = pins.filter((p) => p.board_id === id);
+    const pinCount = boardPins.length;
+    const warning = pinCount
+      ? 'Delete the board "' + b.name + '" and permanently delete its ' + pinCount + ' image/video ' + (pinCount === 1 ? 'pin' : 'pins') + ' too? This cannot be undone.'
+      : 'Delete the empty board "' + b.name + '"? This cannot be undone.';
+    if (!window.confirm(warning)) return;
+
+    const { data: sessionData } = await db.auth.getSession();
+    const user = sessionData.session && sessionData.session.user;
+    if (!user || !ADMINS.includes(String(user.email || '').trim().toLowerCase())) {
+      admin = false;
+      window.alert('Your admin session has expired. Please sign in again.');
       return;
+    }
+
+    // Remove pin rows first so the board's foreign-key restriction is respected.
+    if (pinCount) {
+      const { error: pinsError } = await db.from('hairstyles').delete().eq('board_id', id);
+      if (pinsError) {
+        window.alert('Could not delete this board’s pins: ' + pinsError.message);
+        return;
+      }
+    }
+
+    const { error: boardError } = await db.from('boards').delete().eq('id', id);
+    if (boardError) {
+      window.alert('The pins were deleted, but the board could not be deleted: ' + boardError.message);
+      await load();
+      return;
+    }
+
+    // Storage cleanup follows successful database deletion.
+    const paths = boardPins.map((p) => p.media_path).filter(Boolean);
+    if (paths.length) {
+      const { error: storageError } = await db.storage.from('hairgo-media').remove(paths);
+      if (storageError) {
+        console.warn('Board and pin records were deleted, but some media files may remain in storage:', storageError);
+        window.alert('Board and pins deleted. Some media files could not be removed from storage; check the browser console.');
+      }
     }
     await load();
   }
