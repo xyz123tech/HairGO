@@ -38,10 +38,12 @@
       } else {
         grid.innerHTML = boards.map((b) => {
           const items = pins.filter((p) => p.board_id === b.id).slice(0, 4);
-          const cover = items.length
-            ? '<div class="board-cover ' + (items.length === 1 ? 'single-cover' : '') + '">' +
-              items.map((p) => '<div class="board-cover-item">' + thumb(p) + '</div>').join('') + '</div>'
-            : '<div class="board-cover board-cover-empty"><span>✦</span></div>';
+          const cover = b.thumbnail_path
+            ? '<div class="board-cover single-cover"><div class="board-cover-item"><img src="' + escapeHTML(publicUrl(b.thumbnail_path)) + '" alt="' + escapeHTML(b.name) + '" loading="lazy"></div></div>'
+            : items.length
+              ? '<div class="board-cover ' + (items.length === 1 ? 'single-cover' : '') + '">' +
+                items.map((p) => '<div class="board-cover-item">' + thumb(p) + '</div>').join('') + '</div>'
+              : '<div class="board-cover board-cover-empty"><span>✦</span></div>';
           const n = pins.filter((p) => p.board_id === b.id).length;
           return '<a class="board-card" href="board.html?slug=' + encodeURIComponent(b.slug) + '">' + cover +
             '<div class="board-card-info"><div><h3>' + escapeHTML(b.name) + '</h3><p>' +
@@ -69,7 +71,7 @@
     list.innerHTML = boards.map((b) => {
       const n = pins.filter((p) => p.board_id === b.id).length;
       const action = admin
-        ? '<button type="button" data-board-delete="' + escapeHTML(b.id) + '">Delete board ×</button>'
+        ? '<div class="admin-row-actions"><button type="button" data-board-edit="' + escapeHTML(b.id) + '">Edit board</button><button type="button" data-board-delete="' + escapeHTML(b.id) + '">Delete board ×</button></div>'
         : '';
       return '<div class="admin-board-row"><div><strong>' + escapeHTML(b.name) + '</strong><small>' +
         n + ' pins · <a href="board.html?slug=' + encodeURIComponent(b.slug) + '" target="_blank" rel="noopener">Open board ↗</a></small></div>' +
@@ -81,7 +83,7 @@
     const user = sessionData.session && sessionData.session.user;
     admin = Boolean(user && ADMINS.includes(String(user.email || '').trim().toLowerCase()));
     const [boardResult, pinResult] = await Promise.all([
-      db.from('boards').select('id,name,slug,description,is_published,created_at').eq('is_published', true).order('name'),
+      db.from('boards').select('id,name,slug,description,thumbnail_path,is_published,created_at').eq('is_published', true).order('name'),
       db.from('hairstyles').select('id,title,category,description,media_path,media_type,board_id,rank,created_at').eq('is_published', true).order('rank').order('created_at', {ascending:false}).limit(500)
     ]);
     if (boardResult.error) {
@@ -107,6 +109,7 @@
     }
     const name = $('#boardName').value.trim();
     const description = $('#boardDescription').value.trim();
+    const thumbnail = $('#boardThumbnail').files[0];
     const slug = slugify(name);
     if (!name || !slug) {
       say('Enter a board name using letters or numbers.', true);
@@ -115,15 +118,77 @@
     const button = $('#createBoardButton');
     button.disabled = true;
     button.textContent = 'Creating…';
-    const { error } = await db.from('boards').insert({name, slug, description, is_published:true});
+    let thumbnailPath = null;
+    if (thumbnail) {
+      if (!['image/jpeg','image/png','image/webp','image/gif'].includes(thumbnail.type) || thumbnail.size > 50 * 1024 * 1024) {
+        button.disabled = false;
+        button.innerHTML = 'Create board <span>＋</span>';
+        say('Thumbnail must be JPG, PNG, WEBP or GIF and no larger than 50 MB.', true);
+        return;
+      }
+      thumbnailPath = 'board-covers/' + crypto.randomUUID() + '-' + thumbnail.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+      const { error: uploadError } = await db.storage.from('hairgo-media').upload(thumbnailPath, thumbnail, {contentType:thumbnail.type,cacheControl:'3600'});
+      if (uploadError) {
+        button.disabled = false;
+        button.innerHTML = 'Create board <span>＋</span>';
+        say('Could not upload board thumbnail: ' + uploadError.message, true);
+        return;
+      }
+    }
+    const { error } = await db.from('boards').insert({name, slug, description, thumbnail_path:thumbnailPath, is_published:true});
     button.disabled = false;
     button.innerHTML = 'Create board <span>＋</span>';
     if (error) {
+      if (thumbnailPath) await db.storage.from('hairgo-media').remove([thumbnailPath]);
       say(/duplicate|unique/i.test(error.message) ? 'That board name or link already exists. Try a different name.' : error.message, true);
       return;
     }
     $('#createBoardForm').reset();
     say('Board created. It is now available in Choose a board.');
+    await load();
+  }
+  function openBoardEditor(id) {
+    if (!admin) return;
+    const b = boards.find((item) => item.id === id);
+    if (!b) return;
+    $('#editBoardId').value = b.id;
+    $('#editBoardName').value = b.name;
+    $('#editBoardDescription').value = b.description || '';
+    $('#editBoardThumbnail').value = '';
+    $('#editBoardMessage').textContent = '';
+    $('#boardEditDialog').showModal();
+  }
+  async function saveBoardEdit(event) {
+    event.preventDefault();
+    if (!admin) return;
+    const id = $('#editBoardId').value;
+    const b = boards.find((item) => item.id === id);
+    if (!b) return;
+    const name = $('#editBoardName').value.trim();
+    const description = $('#editBoardDescription').value.trim();
+    const slug = slugify(name);
+    const file = $('#editBoardThumbnail').files[0];
+    const msg = $('#editBoardMessage');
+    if (!name || !slug) { msg.textContent = 'Enter a valid board name.'; return; }
+    msg.textContent = 'Saving…';
+    let thumbnailPath = b.thumbnail_path || null;
+    if (file) {
+      if (!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type) || file.size > 50 * 1024 * 1024) {
+        msg.textContent = 'Thumbnail must be JPG, PNG, WEBP or GIF and no larger than 50 MB.';
+        return;
+      }
+      thumbnailPath = 'board-covers/' + crypto.randomUUID() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+      const { error: uploadError } = await db.storage.from('hairgo-media').upload(thumbnailPath, file, {contentType:file.type,cacheControl:'3600'});
+      if (uploadError) { msg.textContent = uploadError.message; return; }
+    }
+    const { error } = await db.from('boards').update({name,slug,description,thumbnail_path:thumbnailPath}).eq('id',id);
+    if (error) {
+      if (file && thumbnailPath) await db.storage.from('hairgo-media').remove([thumbnailPath]);
+      msg.textContent = error.message;
+      return;
+    }
+    if (file && b.thumbnail_path) await db.storage.from('hairgo-media').remove([b.thumbnail_path]);
+    $('#boardEditDialog').close();
     await load();
   }
   async function deleteBoard(id) {
@@ -166,6 +231,7 @@
 
     // Storage cleanup follows successful database deletion.
     const paths = boardPins.map((p) => p.media_path).filter(Boolean);
+    if (b.thumbnail_path) paths.push(b.thumbnail_path);
     if (paths.length) {
       const { error: storageError } = await db.storage.from('hairgo-media').remove(paths);
       if (storageError) {
@@ -178,7 +244,15 @@
   document.addEventListener('DOMContentLoaded', () => {
     const form = $('#createBoardForm');
     if (form) form.addEventListener('submit', createBoard);
+    const editForm = $('#boardEditForm');
+    if (editForm) editForm.addEventListener('submit', saveBoardEdit);
+    document.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => {
+      const dialog = document.getElementById(button.dataset.closeDialog);
+      if (dialog) dialog.close();
+    }));
     document.addEventListener('click', (event) => {
+      const editButton = event.target.closest('[data-board-edit]');
+      if (editButton) openBoardEditor(editButton.dataset.boardEdit);
       const button = event.target.closest('[data-board-delete]');
       if (button) deleteBoard(button.dataset.boardDelete);
     });
