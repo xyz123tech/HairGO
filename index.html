@@ -21,8 +21,10 @@
       <img class="brand-image" src="Glossy%20HairGO%20Neon%20Logo.png" alt="HairGO">
     </a>
     <nav class="header-nav" aria-label="Main navigation">
+      <a href="#boards">Boards</a>
       <a href="#top10">Explore</a>
       <a href="#best">Best look</a>
+      <a class="pinterest-nav" href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
       <a class="admin-open" id="loginLink" href="auth.html?mode=login">Log in</a><a class="admin-open" id="signupLink" href="auth.html?mode=signup">Sign up</a><a class="admin-open" id="accountLink" href="auth.html?mode=login" hidden>My account</a><button class="admin-open" id="adminPanelToggle" type="button" hidden>Admin Panel</button>
     </nav>
   </header>
@@ -55,6 +57,16 @@
       </label>
       <div class="category-row" id="categoryFilters" aria-label="Filter by category">
         <button class="category-chip active" type="button" data-category="all">All styles</button>
+      </div>
+    </section>
+
+    <section class="boards-section" id="boards">
+      <div class="boards-heading">
+        <div><p class="eyebrow">BROWSE BY BOARD</p><h2>Find your next <em>inspiration.</em></h2></div>
+        <span id="boardCount" class="board-count">0 BOARDS</span>
+      </div>
+      <div class="boards-grid" id="boardsGrid">
+        <div class="empty-state"><span>✦</span><h3>Boards are getting ready.</h3><p>HairGO boards will appear here.</p></div>
       </div>
     </section>
 
@@ -92,13 +104,26 @@
 
     <div class="admin-workspace" id="workspace" hidden>
       <div class="workspace-bar"><p>Signed in as <strong id="signedInEmail"></strong></p><button class="text-button" id="signOutButton" type="button">Sign out ↗</button></div>
+      <div class="manage-card board-create-card">
+        <div class="upload-intro"><span class="upload-icon">▦</span><div><h3>Create a board</h3><p>Make a board first, then select it whenever you upload a new image.</p></div></div>
+        <form id="createBoardForm" class="upload-form board-create-form">
+          <div class="form-grid">
+            <label>Board name<input id="boardName" type="text" maxlength="80" placeholder="e.g. Curly Hairstyles" required></label>
+            <label class="full-field">Board description<textarea id="boardDescription" maxlength="300" rows="2" placeholder="What will people find in this board?"></textarea></label>
+          </div>
+          <button class="dark-button" id="createBoardButton" type="submit">Create board <span>＋</span></button>
+          <p class="form-message" id="createBoardMessage" role="status"></p>
+        </form>
+        <div class="manage-heading board-manage-heading"><h3>Your boards</h3><span id="adminBoardCount">0 boards</span></div>
+        <div id="adminBoardList" class="admin-board-list"><p class="muted">No boards created yet.</p></div>
+      </div>
       <div class="upload-card">
-        <div class="upload-intro"><span class="upload-icon">＋</span><div><h3>Add a hairstyle</h3><p>Upload a photo or a short video to the HairGO gallery.</p></div></div>
+        <div class="upload-intro"><span class="upload-icon">＋</span><div><h3>Add an image or video</h3><p>Choose the board where this pin should appear.</p></div></div>
         <form id="uploadForm" class="upload-form">
           <div class="form-grid">
-            <label>Hairstyle name<input id="styleTitle" type="text" maxlength="90" placeholder="e.g. Soft layered bob" required></label>
-            <label>Category<input id="styleCategory" type="text" maxlength="50" placeholder="e.g. Short hair, Curly, Bridal" required></label>
-            <label>Display rank<input id="styleRank" type="number" min="1" max="100" value="10" required><small>1 appears first in the Top 10 list.</small></label>
+            <label>Image title<input id="styleTitle" type="text" maxlength="90" placeholder="e.g. Soft layered bob" required></label>
+            <label>Choose a board<select id="styleBoard" required><option value="">Create a board first</option></select><small>This pin will appear inside the selected board.</small></label>
+            <label>Display rank<input id="styleRank" type="number" min="1" max="100" value="10" required><small>1 appears first in the homepage highlights.</small></label>
             <label class="file-field">Photo or video<input id="styleFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" required><small>JPG, PNG, WEBP, GIF, MP4, WEBM or MOV · max 50 MB</small></label>
             <label class="full-field">Short description<textarea id="styleDescription" maxlength="300" rows="3" placeholder="What makes this hairstyle special?"></textarea></label>
           </div>
@@ -107,13 +132,19 @@
           <p class="form-message" id="uploadMessage" role="status"></p>
         </form>
       </div>
-      <div class="manage-card"><div class="manage-heading"><h3>Published styles</h3><span id="adminStyleCount">0 items</span></div><div id="adminStyleList" class="admin-style-list"><p class="muted">No hairstyles uploaded yet.</p></div></div>
+      <div class="manage-card"><div class="manage-heading"><h3>Published images and videos</h3><span id="adminStyleCount">0 items</span></div><div id="adminStyleList" class="admin-style-list"><p class="muted">No pins uploaded yet.</p></div></div>
     </div>
   </section>
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="#top"> <img class="brand-image" src="Glossy%20HairGO%20Neon%20Logo.png" alt="HairGO"></a>
     <p>Made for every version of you.</p>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="contact.html">Contact Us</a>
+      <a class="footer-pinterest" href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
+    </nav>
     <span>© <span id="year"></span> HAIRGO</span>
   </footer>
 
