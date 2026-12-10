@@ -141,3 +141,20 @@ body{background:#f8f8f8;color:#222}
     aspect-ratio:16 / 9;
   }
 }
+
+
+/* Use the uploaded HairGO logo asset in the header and footer */
+.brand{gap:0}
+.brand-image{
+  display:block;
+  width:auto;
+  height:48px;
+  max-width:min(210px,32vw);
+  object-fit:contain;
+  object-position:left center;
+}
+.footer-brand .brand-image{height:40px;max-width:180px}
+@media(max-width:600px){
+  .brand-image{height:42px;max-width:160px}
+  .footer-brand .brand-image{height:36px}
+}
