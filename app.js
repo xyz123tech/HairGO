@@ -269,7 +269,7 @@
     }
   }
 
-  function openStyleEditor(id) {
+  async function openStyleEditor(id) {
     if (!isAdmin) return;
     const style = allStyles.find((item) => item.id === id);
     if (!style) return;
@@ -280,8 +280,9 @@
     $('#editStyleBest').checked = Boolean(style.is_best);
     $('#editStyleFile').value = '';
     const boardSelect = $('#editStyleBoard');
-    const boards = window.HAIRGO_BOARDS || [];
-    boardSelect.innerHTML = boards.map((b) => '<option value="' + escapeHTML(b.id) + '">' + escapeHTML(b.name) + '</option>').join('');
+    const { data: boards, error: boardsError } = await supabase.from('boards').select('id,name').eq('is_published', true).order('name');
+    if (boardsError) { window.alert('Could not load boards: ' + boardsError.message); return; }
+    boardSelect.innerHTML = (boards || []).map((b) => '<option value="' + escapeHTML(b.id) + '">' + escapeHTML(b.name) + '</option>').join('');
     boardSelect.value = style.board_id || '';
     $('#editStyleMessage').textContent = '';
     $('#styleEditDialog').showModal();
