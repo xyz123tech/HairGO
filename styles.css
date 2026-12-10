@@ -106,3 +106,7 @@ body{background:#f8f8f8;color:#222}
   }
   .hero-stamp-video{width:132px;height:75px;right:1%;top:10%}
 }
+
+
+/* The hero video is decorative: no hover controls or mouse interaction */
+.hero-stamp-video{pointer-events:none}
