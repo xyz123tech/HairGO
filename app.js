@@ -207,7 +207,9 @@
 
     const file = $('#styleFile').files[0];
     const title = $('#styleTitle').value.trim();
-    const category = $('#styleCategory').value.trim();
+    const boardSelect = $('#styleBoard');
+    const boardId = boardSelect.value;
+    const category = boardSelect.selectedOptions[0]?.textContent.trim() || '';
     const description = $('#styleDescription').value.trim();
     const rank = Number($('#styleRank').value);
     const isBest = $('#styleIsBest').checked;
@@ -215,7 +217,7 @@
     if (!file) return showMessage(ui.uploadMessage, 'Choose a photo or video first.', true);
     if (!ALLOWED_TYPES.has(file.type)) return showMessage(ui.uploadMessage, 'This file type is not allowed. Please use JPG, PNG, WEBP, GIF, MP4, WEBM or MOV.', true);
     if (file.size > MAX_FILE_BYTES) return showMessage(ui.uploadMessage, 'File is larger than 50 MB. Please choose a smaller file.', true);
-    if (!title || !category || !Number.isInteger(rank) || rank < 1 || rank > 100) return showMessage(ui.uploadMessage, 'Enter a title, category and a rank from 1 to 100.', true);
+    if (!title || !boardId || !category || !Number.isInteger(rank) || rank < 1 || rank > 100) return showMessage(ui.uploadMessage, 'Enter a title, choose a board and set a rank from 1 to 100.', true);
 
     ui.uploadButton.disabled = true;
     ui.uploadButton.textContent = 'Uploading…';
@@ -243,7 +245,7 @@
       }
 
       const { error: insertError } = await supabase.from(TABLE).insert({
-        title, category, description, media_path: path, media_type: mediaType,
+        title, category, board_id: boardId, description, media_path: path, media_type: mediaType,
         rank, is_best: isBest, is_published: true
       });
       if (insertError) {
