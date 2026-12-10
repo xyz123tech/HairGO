@@ -125,7 +125,7 @@
     ui.adminStyleList.innerHTML = styles.map((style) => `
       <div class="admin-style-row">
         <div><strong>${escapeHTML(style.title)}</strong><small>${escapeHTML(style.category)} · Rank ${style.rank}${style.is_best ? ' · Best hairstyle' : ''}</small></div>
-        <button type="button" data-delete="${escapeHTML(style.id)}">Delete</button>
+        <div class="admin-row-actions"><button type="button" data-edit-style="${escapeHTML(style.id)}">Edit</button><button type="button" data-delete="${escapeHTML(style.id)}">Delete</button></div>
       </div>`).join('');
   }
 
@@ -139,7 +139,7 @@
 
   async function loadStyles() {
     const { data, error } = await supabase.from(TABLE)
-      .select('id,title,category,description,media_path,media_type,rank,is_best,created_at')
+      .select('id,title,category,description,media_path,media_type,board_id,rank,is_best,created_at')
       .eq('is_published', true)
       .order('rank', { ascending: true })
       .order('created_at', { ascending: false })
@@ -269,6 +269,76 @@
     }
   }
 
+  function openStyleEditor(id) {
+    if (!isAdmin) return;
+    const style = allStyles.find((item) => item.id === id);
+    if (!style) return;
+    $('#editStyleId').value = style.id;
+    $('#editStyleTitle').value = style.title || '';
+    $('#editStyleDescription').value = style.description || '';
+    $('#editStyleRank').value = style.rank || 10;
+    $('#editStyleBest').checked = Boolean(style.is_best);
+    $('#editStyleFile').value = '';
+    const boardSelect = $('#editStyleBoard');
+    const boards = window.HAIRGO_BOARDS || [];
+    boardSelect.innerHTML = boards.map((b) => '<option value="' + escapeHTML(b.id) + '">' + escapeHTML(b.name) + '</option>').join('');
+    boardSelect.value = style.board_id || '';
+    $('#editStyleMessage').textContent = '';
+    $('#styleEditDialog').showModal();
+  }
+
+  async function saveStyleEdit(event) {
+    event.preventDefault();
+    if (!isAdmin) return;
+    const id = $('#editStyleId').value;
+    const style = allStyles.find((item) => item.id === id);
+    if (!style) return;
+    const title = $('#editStyleTitle').value.trim();
+    const description = $('#editStyleDescription').value.trim();
+    const boardId = $('#editStyleBoard').value;
+    const rank = Number($('#editStyleRank').value);
+    const isBest = $('#editStyleBest').checked;
+    const file = $('#editStyleFile').files[0];
+    const msg = $('#editStyleMessage');
+    if (!title || !boardId || !Number.isInteger(rank) || rank < 1 || rank > 100) {
+      msg.textContent = 'Enter a title, choose a board and set rank from 1 to 100.';
+      msg.classList.add('error');
+      return;
+    }
+    msg.classList.remove('error');
+    msg.textContent = 'Saving changes…';
+    let newPath = style.media_path;
+    let newType = style.media_type;
+    if (file) {
+      if (!ALLOWED_TYPES.has(file.type) || file.size > MAX_FILE_BYTES) {
+        msg.textContent = 'Choose a supported image/video file no larger than 50 MB.';
+        msg.classList.add('error');
+        return;
+      }
+      newPath = crypto.randomUUID() + '-' + safeFileName(file.name);
+      const { error: uploadError } = await supabase.storage.from(BUCKET).upload(newPath, file, {cacheControl:'3600',contentType:file.type,upsert:false});
+      if (uploadError) { msg.textContent = uploadError.message; msg.classList.add('error'); return; }
+      newType = file.type.startsWith('video/') ? 'video' : 'image';
+    }
+    const selectedBoard = $('#editStyleBoard').selectedOptions[0];
+    const patch = {title,description,board_id:boardId,category:selectedBoard ? selectedBoard.textContent.trim() : style.category,rank,is_best:isBest,media_path:newPath,media_type:newType};
+    if (isBest) {
+      const { error: unsetError } = await supabase.from(TABLE).update({is_best:false}).eq('is_best',true).neq('id',id);
+      if (unsetError) {
+        if (file) await supabase.storage.from(BUCKET).remove([newPath]);
+        msg.textContent = unsetError.message; msg.classList.add('error'); return;
+      }
+    }
+    const { error } = await supabase.from(TABLE).update(patch).eq('id',id);
+    if (error) {
+      if (file) await supabase.storage.from(BUCKET).remove([newPath]);
+      msg.textContent = error.message; msg.classList.add('error'); return;
+    }
+    if (file && style.media_path) await supabase.storage.from(BUCKET).remove([style.media_path]);
+    $('#styleEditDialog').close();
+    await loadStyles();
+  }
+
   async function deleteStyle(id) {
     if (!isAdmin || !window.confirm('Delete this hairstyle from HairGO?')) return;
     const style = allStyles.find((item) => item.id === id);
@@ -289,6 +359,9 @@
     if (ui.adminPanelToggle) ui.adminPanelToggle.addEventListener('click', openAdminPanel);
     if (ui.closeAdmin) ui.closeAdmin.addEventListener('click', closeAdminPanel);
     if (ui.uploadForm) ui.uploadForm.addEventListener('submit', uploadStyle);
+    const styleEditForm = $('#styleEditForm');
+    if (styleEditForm) styleEditForm.addEventListener('submit', saveStyleEdit);
+    document.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => { const dialog = document.getElementById(button.dataset.closeDialog); if (dialog) dialog.close(); }));
     if (ui.signOutButton) ui.signOutButton.addEventListener('click', signOut);
     if (ui.search) ui.search.addEventListener('input', () => renderGrid(allStyles));
     if (ui.categoryFilters) ui.categoryFilters.addEventListener('click', (event) => {
@@ -299,6 +372,8 @@
       renderGrid(allStyles);
     });
     document.addEventListener('click', (event) => {
+      const editButton = event.target.closest('[data-edit-style]');
+      if (editButton) openStyleEditor(editButton.dataset.editStyle);
       const button = event.target.closest('[data-delete]');
       if (button) deleteStyle(button.dataset.delete);
     });
