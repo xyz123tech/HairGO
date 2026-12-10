@@ -110,3 +110,40 @@ body{background:#f8f8f8;color:#222}
 
 /* The hero video is decorative: no hover controls or mouse interaction */
 .hero-stamp-video{pointer-events:none}
+
+
+/* Hero video: replace the decorative badge/artwork with the actual video */
+.hero-art{
+  display:block;
+  width:100%;
+  max-width:500px;
+  height:auto;
+  justify-self:center;
+  overflow:visible;
+}
+.hero-feature-video{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+  border:0;
+  border-radius:14px;
+  background:#eee;
+  box-shadow:0 16px 38px rgba(0,0,0,.13);
+  pointer-events:none;
+}
+@media(max-width:650px){
+  .hero-art{
+    display:block;
+    width:100%;
+    max-width:500px;
+    height:auto;
+    margin:24px auto 0;
+  }
+  .hero-feature-video{
+    width:100%;
+    aspect-ratio:16 / 9;
+    height:auto;
+  }
+}
