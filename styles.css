@@ -87,3 +87,24 @@ body{background:#f8f8f8;color:#222}
  .quote-band{padding:35px 18px}.site-footer{padding:20px 16px}
 }
 
+
+/* Featured uploaded hero video */
+.hero{grid-template-columns:1.05fr .95fr}
+.hero-art{
+  display:block;width:100%;max-width:520px;height:auto;
+  justify-self:center;overflow:hidden;border-radius:15px;
+}
+.hero-feature-video{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;
+  object-fit:cover;border-radius:15px;background:#eee;
+  box-shadow:0 14px 34px rgba(0,0,0,.13);
+}
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr .9fr}
+  .hero-art{max-width:440px}
+}
+@media(max-width:650px){
+  .hero{display:block}
+  .hero-art{display:block;width:100%;max-width:560px;height:auto;margin:24px auto 0}
+  .hero-feature-video{width:100%;aspect-ratio:16/9;border-radius:12px}
+}
