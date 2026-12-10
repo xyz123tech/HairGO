@@ -304,3 +304,8 @@ body{background:#f8f8f8;color:#222}
 .upload-form select{width:100%;min-height:42px;border:1px solid #ded6cd;background:#fffdfa;padding:10px 13px;color:var(--ink);font-size:11px;font-weight:400;outline:0}
 .upload-form select:focus{border-color:#aa8568}
 .upload-form select:disabled{background:#f4f2ef;color:#999;cursor:not-allowed}
+
+.header-nav .pinterest-nav{border:0;border-radius:24px;background:#e60023;color:#fff!important;padding:10px 16px;font-weight:800}
+.header-nav .pinterest-nav:hover{background:#bd001d;color:#fff!important}
+.footer-links .footer-pinterest{display:inline-flex;align-items:center;border-radius:18px;background:#e60023;color:#fff;padding:8px 12px}
+.footer-links .footer-pinterest:hover{background:#bd001d;color:#fff}
