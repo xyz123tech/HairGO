@@ -365,12 +365,8 @@
     });
     (async () => {
       const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user && !allowedEmail(session.user.email)) {
-        await supabase.auth.signOut();
-        setAdminUI(null);
-      } else {
-        setAdminUI(session?.user || null);
-      }
+      // Public accounts stay signed in; setAdminUI only exposes admin tools to approved emails.
+      setAdminUI(session?.user || null);
       await loadStyles();
     })();
   }
