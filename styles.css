@@ -293,3 +293,10 @@ body{background:#f8f8f8;color:#222}
   .board-pin-grid{column-count:2}
   .detail-footer{align-items:flex-start}
 }
+
+.ad-reserved{min-height:260px;margin:20px 0}
+.pin-toc li a[aria-current="page"]{color:#e60023;font-weight:850}
+.pin-toc li a[aria-current="page"]:after{content:"  •";color:#e60023}
+.pin-information .pin-toc{margin-top:18px}
+.pin-url-row button:hover{background:#e60023}
+@media(max-width:760px){.ad-reserved{min-height:180px}}
