@@ -31,6 +31,7 @@
       : '<img src="' + src + '" alt="" loading="lazy">';
   }
   function renderBoards() {
+    window.HAIRGO_BOARDS = boards;
     if (grid) {
       $('#boardCount').textContent = boards.length + (boards.length === 1 ? ' BOARD' : ' BOARDS');
       if (!boards.length) {
