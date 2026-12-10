@@ -173,7 +173,7 @@
         window.alert('Board and pins deleted. Some media files could not be removed from storage; check the browser console.');
       }
     }
-    await load();
+    window.location.reload();
   }
   document.addEventListener('DOMContentLoaded', () => {
     const form = $('#createBoardForm');
