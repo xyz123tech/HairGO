@@ -87,26 +87,57 @@ body{background:#f8f8f8;color:#222}
  .quote-band{padding:35px 18px}.site-footer{padding:20px 16px}
 }
 
-/* Replace only the small hero badge with the uploaded video */
-.hero-stamp-video{
-  position:absolute;right:1%;top:15%;z-index:3;
-  display:block;width:148px;height:84px;
-  border:3px solid #fff;border-radius:11px;
-  background:#171717;object-fit:cover;
-  box-shadow:0 8px 22px rgba(0,0,0,.18);
-  transform:rotate(5deg);
+/* Simple rectangular hero video; no logo, circles, or hover controls */
+.hero-art{
+  display:block;
+  position:relative;
+  width:100%;
+  max-width:420px;
+  height:auto;
+  justify-self:center;
+  margin:0;
+  overflow:visible;
+  transform:none;
 }
-@media(max-width:1000px){
-  .hero-stamp-video{width:132px;height:75px;right:0;top:12%}
+.hero-feature-video{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+  border:0;
+  border-radius:16px;
+  background:#eee;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+  pointer-events:none;
+}
+@media(max-width:850px){
+  .hero-art{
+    width:100%;
+    max-width:360px;
+    height:auto;
+    transform:none;
+  }
 }
 @media(max-width:650px){
-  .hero-art{
-    display:grid;width:100%;max-width:250px;height:190px;
-    margin:22px auto 0;justify-self:center;overflow:visible;
+  .hero{
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    padding:43px 22px 35px;
   }
-  .hero-stamp-video{width:132px;height:75px;right:1%;top:10%}
+  .hero-art{
+    display:block;
+    width:100%;
+    max-width:500px;
+    height:auto;
+    margin:24px auto 0;
+    transform:none;
+  }
+  .hero-feature-video{
+    width:100%;
+    height:auto;
+    aspect-ratio:16 / 9;
+  }
 }
-
-
-/* The hero video is decorative: no hover controls or mouse interaction */
-.hero-stamp-video{pointer-events:none}
