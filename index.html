@@ -21,10 +21,12 @@
       <img class="brand-image" src="Glossy%20HairGO%20Neon%20Logo.png" alt="HairGO">
     </a>
     <nav class="header-nav" aria-label="Main navigation">
+      <a href="#top">Home</a>
+      <a href="#top10">Hairstyles</a>
+      <a href="#boards">By Age</a>
+      <a href="#best">Hair Help</a>
       <a href="#boards">Boards</a>
-      <a href="#top10">Explore</a>
-      <a href="#best">Best look</a>
-      <a class="pinterest-nav" href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
+      <label class="header-search" for="searchInput"><input id="searchInput" type="search" placeholder="Search hairstyles" autocomplete="off"><span aria-hidden="true">⌕</span></label>
       <a class="admin-open" id="loginLink" href="auth.html?mode=login">Log in</a><a class="admin-open" id="signupLink" href="auth.html?mode=signup">Sign up</a><a class="admin-open" id="accountLink" href="auth.html?mode=login" hidden>My account</a><button class="admin-open" id="adminPanelToggle" type="button" hidden>Admin Panel</button>
     </nav>
   </header>
@@ -50,11 +52,7 @@
         <div><p class="eyebrow">YOUR NEXT LOOK STARTS HERE</p><h2>What are you looking for?</h2></div>
         <p>Search by hairstyle or category</p>
       </div>
-      <label class="search-box" for="searchInput">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="Try ‘curly’, ‘bob’, ‘wedding’..." autocomplete="off">
-        <kbd>/</kbd>
-      </label>
+      <p class="search-hint">Choose a category to explore the latest looks.</p>
       <div class="category-row" id="categoryFilters" aria-label="Filter by category">
         <button class="category-chip active" type="button" data-category="all">All styles</button>
       </div>
