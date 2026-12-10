@@ -15,10 +15,9 @@
 
   const $ = (selector) => document.querySelector(selector);
   const ui = {
-    adminToggle: $('#adminToggle'), signupToggle: $('#signupToggle'), adminPanel: $('#adminPanel'), closeAdmin: $('#closeAdmin'),
-    loginCard: $('#loginCard'), workspace: $('#workspace'), loginForm: $('#loginForm'), signupForm: $('#signupForm'), accountCard: $('#accountCard'), accountMessage: $('#accountMessage'), accountSignOut: $('#accountSignOut'), signupEmail: $('#signupEmail'), signupPassword: $('#signupPassword'), signupButton: $('#signupButton'),
-    loginEmail: $('#adminEmail'), loginPassword: $('#adminPassword'), loginButton: $('#loginButton'),
-    loginMessage: $('#loginMessage'), uploadForm: $('#uploadForm'), uploadButton: $('#uploadButton'),
+    loginLink: $('#loginLink'), signupLink: $('#signupLink'), accountLink: $('#accountLink'),
+    adminPanelToggle: $('#adminPanelToggle'), adminPanel: $('#adminPanel'), closeAdmin: $('#closeAdmin'),
+    workspace: $('#workspace'), uploadForm: $('#uploadForm'), uploadButton: $('#uploadButton'),
     uploadMessage: $('#uploadMessage'), signedInEmail: $('#signedInEmail'), signOutButton: $('#signOutButton'),
     search: $('#searchInput'), categoryFilters: $('#categoryFilters'), grid: $('#hairstyleGrid'),
     bestContent: $('#bestContent'), resultCount: $('#resultCount'), noResults: $('#noResults'),
@@ -154,71 +153,31 @@
 
   function setAdminUI(user) {
     isAdmin = Boolean(user && allowedEmail(user.email));
-    ui.loginCard.hidden = isAdmin || Boolean(user);
-    ui.accountCard.hidden = isAdmin || !user;
-    if (user && !isAdmin) ui.accountMessage.textContent = `You are signed in as ${user.email}. Your account does not have admin access.`;
+    if (ui.loginLink) ui.loginLink.hidden = Boolean(user);
+    if (ui.signupLink) ui.signupLink.hidden = Boolean(user);
+    if (ui.accountLink) ui.accountLink.hidden = !user || isAdmin;
+    if (ui.adminPanelToggle) ui.adminPanelToggle.hidden = !isAdmin;
     ui.workspace.hidden = !isAdmin;
     if (isAdmin) {
       ui.signedInEmail.textContent = user.email;
       renderGrid(allStyles);
       renderAdminList(allStyles);
     } else {
+      ui.adminPanel.hidden = true;
       renderGrid(allStyles);
     }
   }
 
   function openAdminPanel() {
+    if (!isAdmin) return;
     ui.adminPanel.hidden = false;
     ui.adminPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    ui.adminToggle.setAttribute('aria-expanded', 'true');
+    if (ui.adminPanelToggle) ui.adminPanelToggle.setAttribute('aria-expanded', 'true');
   }
 
   function closeAdminPanel() {
     ui.adminPanel.hidden = true;
-    ui.adminToggle.setAttribute('aria-expanded', 'false');
-  }
-
-  async function signIn(event) {
-    event.preventDefault();
-    showMessage(ui.loginMessage, '');
-    const email = ui.loginEmail.value.trim().toLowerCase();
-    const password = ui.loginPassword.value;
-    ui.loginButton.disabled = true;
-    ui.loginButton.innerHTML = 'Signing in…';
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    ui.loginButton.disabled = false;
-    ui.loginButton.innerHTML = 'Log in <span>→</span>';
-    if (error) {
-      showMessage(ui.loginMessage, error.message, true);
-      return;
-    }
-    ui.loginPassword.value = '';
-    showMessage(ui.loginMessage, 'Signed in successfully.');
-    setAdminUI(data.user);
-    await loadStyles();
-  }
-
-  async function signUp(event) {
-    event.preventDefault();
-    showMessage(ui.loginMessage, '');
-    const email = ui.signupEmail.value.trim().toLowerCase();
-    const password = ui.signupPassword.value;
-    ui.signupButton.disabled = true;
-    ui.signupButton.textContent = 'Creating account…';
-    const { data, error } = await supabase.auth.signUp({ email, password });
-    ui.signupButton.disabled = false;
-    ui.signupButton.innerHTML = 'Sign up <span>→</span>';
-    if (error) {
-      showMessage(ui.loginMessage, error.message, true);
-      return;
-    }
-    ui.signupForm.reset();
-    if (data.session && data.user) {
-      showMessage(ui.loginMessage, 'Account created successfully. You are now signed in.');
-      setAdminUI(data.user);
-    } else {
-      showMessage(ui.loginMessage, 'Account created. Check your email to confirm it, then log in.');
-    }
+    if (ui.adminPanelToggle) ui.adminPanelToggle.setAttribute('aria-expanded', 'false');
   }
 
   async function signOut() {
@@ -228,7 +187,7 @@
       return;
     }
     setAdminUI(null);
-    showMessage(ui.loginMessage, 'You have been signed out.');
+    window.location.href = 'auth.html?mode=login';
   }
 
   function safeFileName(name) {
@@ -321,17 +280,14 @@
   }
 
   function initialise() {
-    $('#year').textContent = new Date().getFullYear();
-    ui.adminToggle.addEventListener('click', openAdminPanel);
-    ui.signupToggle.addEventListener('click', openAdminPanel);
-    ui.closeAdmin.addEventListener('click', closeAdminPanel);
-    ui.loginForm.addEventListener('submit', signIn);
-    ui.signupForm.addEventListener('submit', signUp);
-    ui.accountSignOut.addEventListener('click', signOut);
-    ui.uploadForm.addEventListener('submit', uploadStyle);
-    ui.signOutButton.addEventListener('click', signOut);
-    ui.search.addEventListener('input', () => renderGrid(allStyles));
-    ui.categoryFilters.addEventListener('click', (event) => {
+    const year = $('#year');
+    if (year) year.textContent = new Date().getFullYear();
+    if (ui.adminPanelToggle) ui.adminPanelToggle.addEventListener('click', openAdminPanel);
+    if (ui.closeAdmin) ui.closeAdmin.addEventListener('click', closeAdminPanel);
+    if (ui.uploadForm) ui.uploadForm.addEventListener('submit', uploadStyle);
+    if (ui.signOutButton) ui.signOutButton.addEventListener('click', signOut);
+    if (ui.search) ui.search.addEventListener('input', () => renderGrid(allStyles));
+    if (ui.categoryFilters) ui.categoryFilters.addEventListener('click', (event) => {
       const button = event.target.closest('[data-category]');
       if (!button) return;
       activeCategory = button.dataset.category;
@@ -343,11 +299,11 @@
       if (button) deleteStyle(button.dataset.delete);
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+      if (event.key === '/' && ui.search && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
         event.preventDefault();
         ui.search.focus();
       }
-      if (event.key === 'Escape' && !ui.adminPanel.hidden) closeAdminPanel();
+      if (event.key === 'Escape' && ui.adminPanel && !ui.adminPanel.hidden) closeAdminPanel();
     });
 
     const config = window.HAIRGO_CONFIG || {};
@@ -355,7 +311,7 @@
       && !config.SUPABASE_URL.includes('YOUR-PROJECT')
       && !config.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
     if (!window.supabase || !configured) {
-      ui.grid.innerHTML = '<div class="empty-state"><span>✳</span><h3>One last setup step.</h3><p>Add your Supabase Project URL and Publishable key in <strong>supabase-config.js</strong> to connect HairGO.</p></div>';
+      if (ui.grid) ui.grid.innerHTML = '<div class="empty-state"><span>✳</span><h3>One last setup step.</h3><p>Connect HairGO to its Supabase project in supabase-config.js.</p></div>';
       return;
     }
 
@@ -365,11 +321,13 @@
     });
     (async () => {
       const { data: { session } } = await supabase.auth.getSession();
-      // Public accounts stay signed in; setAdminUI only exposes admin tools to approved emails.
       setAdminUI(session?.user || null);
       await loadStyles();
+      if (session?.user && allowedEmail(session.user.email)
+          && new URLSearchParams(window.location.search).get('admin') === '1') {
+        openAdminPanel();
+      }
     })();
   }
-
   document.addEventListener('DOMContentLoaded', initialise);
 })();
