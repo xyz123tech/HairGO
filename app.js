@@ -121,19 +121,21 @@
   }
 
   async function loadStyles() {
-    const { data, error } = await supabase.from(TABLE)
-      .select('id,title,category,description,media_path,media_type,board_id,rank,is_best,created_at')
-      .eq('is_published', true)
-      .order('rank', { ascending: true })
-      .order('created_at', { ascending: false })
-      .limit(200);
-    if (error) {
-      console.error(error);
-      ui.grid.innerHTML = '<div class="empty-state"><span>!</span><h3>Could not load hairstyles.</h3><p>Check your Supabase setup and SQL policies.</p></div>';
-      return;
+    try {
+      const { data, error } = await supabase.from(TABLE)
+        .select('id,title,category,description,media_path,media_type,board_id,rank,is_best,created_at')
+        .eq('is_published', true)
+        .order('rank', { ascending: true })
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (error) throw error;
+      allStyles = data || [];
+      renderAll();
+    } catch (error) {
+      console.error('[HairGO] Could not load published hairstyles:', error);
+      const detail = error && error.message ? error.message : 'The gallery request could not be completed.';
+      ui.grid.innerHTML = '<div class="empty-state"><span>!</span><h3>Could not load hairstyles.</h3><p>' + escapeHTML(detail) + '</p></div>';
     }
-    allStyles = data || [];
-    renderAll();
   }
 
   function setAdminUI(user) {
@@ -383,12 +385,19 @@
       setAdminUI(session?.user || null);
     });
     (async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      setAdminUI(session?.user || null);
-      await loadStyles();
-      if (session?.user && allowedEmail(session.user.email)
-          && new URLSearchParams(window.location.search).get('admin') === '1') {
-        openAdminPanel();
+      try {
+        const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) console.warn('[HairGO] Could not restore the previous sign-in session:', sessionError);
+        setAdminUI(session?.user || null);
+        await loadStyles();
+        if (session?.user && allowedEmail(session.user.email)
+            && new URLSearchParams(window.location.search).get('admin') === '1') {
+          openAdminPanel();
+        }
+      } catch (error) {
+        console.error('[HairGO] Website startup failed:', error);
+        const detail = error && error.message ? error.message : 'Please refresh the page and try again.';
+        if (ui.grid) ui.grid.innerHTML = '<div class="empty-state"><span>!</span><h3>HairGO could not start.</h3><p>' + escapeHTML(detail) + '</p></div>';
       }
     })();
   }
