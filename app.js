@@ -40,6 +40,19 @@
     })[char]);
   }
 
+
+  /* Display-only: stored titles sometimes end in "| HairGO" (or "- HairGO").
+     Strip that suffix for display; never alter the stored data. */
+  function cleanTitle(value) {
+    let title = String(value || '').trim();
+    let previous;
+    do {
+      previous = title;
+      title = title.replace(/\s*(?:\||[-\u2013\u2014])\s*HairGO\s*$/i, '').trim();
+    } while (title !== previous);
+    return title;
+  }
+
   function allowedEmail(email) {
     return ALLOWED_ADMINS.includes(String(email || '').trim().toLowerCase());
   }
@@ -53,14 +66,14 @@
     if (style.media_type === 'video') {
       return `<video class="${extraClass}" src="${url}" controls muted playsinline preload="metadata"></video>`;
     }
-    return `<img class="${extraClass}" src="${url}" alt="${escapeHTML(style.title)}" loading="lazy">`;
+    return `<img class="${extraClass}" src="${url}" alt="${escapeHTML(cleanTitle(style.title))}" loading="lazy" decoding="async">`;
   }
 
   function renderGrid(styles) {
     const filtered = styles.filter((style) => {
       const categoryMatches = activeCategory === 'all' || String(style.category).toLowerCase() === activeCategory;
       const q = ui.search.value.trim().toLowerCase();
-      const searchMatches = !q || [style.title, style.category, style.description].some((value) => String(value || '').toLowerCase().includes(q));
+      const searchMatches = !q || [cleanTitle(style.title), style.category, style.description].some((value) => String(value || '').toLowerCase().includes(q));
       return categoryMatches && searchMatches;
     });
     const topTen = filtered.slice(0, 10);
@@ -76,7 +89,7 @@
 
     ui.grid.innerHTML = topTen.map((style, index) => `
       <article class="style-card">
-        <a class="style-media-link" href="pin.html?id=${encodeURIComponent(style.id)}" aria-label="Open ${escapeHTML(style.title)}">
+        <a class="style-media-link" href="pin.html?id=${encodeURIComponent(style.id)}" aria-label="Open ${escapeHTML(cleanTitle(style.title))}">
           <div class="style-media">
             ${mediaMarkup(style)}
             <span class="style-rank">NO. ${String(index + 1).padStart(2, '0')}</span>
@@ -85,7 +98,7 @@
         </a>
         <div class="style-info">
           <span class="style-category">${escapeHTML(style.category)}</span>
-          <h3><a href="pin.html?id=${encodeURIComponent(style.id)}">${escapeHTML(style.title)}</a></h3>
+          <h3><a href="pin.html?id=${encodeURIComponent(style.id)}">${escapeHTML(cleanTitle(style.title))}</a></h3>
           <p>${escapeHTML(style.description || 'A fresh HairGO look to inspire your next style.')}</p>
           ${isAdmin ? `<button class="admin-delete" type="button" data-delete="${escapeHTML(style.id)}">Delete style ×</button>` : ''}
         </div>
@@ -97,7 +110,7 @@
       .sort((a, b) => a.localeCompare(b));
     const buttons = [{ value: 'all', label: 'All styles' }, ...categories.map((value) => ({ value: value.toLowerCase(), label: value }))];
     ui.categoryFilters.innerHTML = buttons.map((item) => `
-      <button class="category-chip ${activeCategory === item.value ? 'active' : ''}" type="button" data-category="${escapeHTML(item.value)}">${escapeHTML(item.label)}</button>`).join('');
+      <button class="category-chip ${activeCategory === item.value ? 'active' : ''}" type="button" data-category="${escapeHTML(item.value)}" aria-pressed="${activeCategory === item.value}">${escapeHTML(item.label)}</button>`).join('');
   }
 
   function renderAdminList(styles) {
@@ -108,7 +121,7 @@
     }
     ui.adminStyleList.innerHTML = styles.map((style) => `
       <div class="admin-style-row">
-        <div><strong>${escapeHTML(style.title)}</strong><small>${escapeHTML(style.category)} · Rank ${style.rank}${style.is_best ? ' · Best hairstyle' : ''}</small></div>
+        <div><strong>${escapeHTML(cleanTitle(style.title))}</strong><small>${escapeHTML(style.category)} · Rank ${style.rank}${style.is_best ? ' · Best hairstyle' : ''}</small></div>
         <div class="admin-row-actions"><button type="button" data-edit-style="${escapeHTML(style.id)}">Edit</button><button type="button" data-delete="${escapeHTML(style.id)}">Delete</button></div>
       </div>`).join('');
   }

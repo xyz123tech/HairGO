@@ -3,6 +3,11 @@
   const cfg = window.HAIRGO_CONFIG || {};
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cleanTitle = (v) => {
+    let t = String(v || '').trim(); let prev;
+    do { prev = t; t = t.replace(/\s*(?:\||[-\u2013\u2014])\s*HairGO\s*$/i, '').trim(); } while (t !== prev);
+    return t;
+  };
   const params = new URLSearchParams(window.location.search);
   const slug = params.get('slug');
   const grid = $('#boardPinGrid');
@@ -16,7 +21,7 @@
   function media(pin, className) {
     const url = esc(client.storage.from('hairgo-media').getPublicUrl(pin.media_path).data.publicUrl);
     if (pin.media_type === 'video') return '<video class="' + className + '" src="' + url + '" controls muted playsinline preload="metadata"></video>';
-    return '<img class="' + className + '" src="' + url + '" alt="' + esc(pin.title) + '" loading="lazy">';
+    return '<img class="' + className + '" src="' + url + '" alt="' + esc(cleanTitle(pin.title)) + '" loading="lazy" decoding="async">';
   }
   let client;
   async function init() {
@@ -27,9 +32,9 @@
     const {data: board, error: boardError} = await client.from('boards')
       .select('id,name,slug,description').eq('slug', slug).eq('is_published', true).maybeSingle();
     if (boardError || !board) return showError('This board does not exist or is not available.');
-    document.title = board.name + ' | HairGO Board';
-    $('#boardTitle').textContent = board.name;
-    $('#boardBreadcrumb').textContent = board.name;
+    document.title = cleanTitle(String(board.name || '').replace(/\s*\|\s*HairGO Board\s*$/i, '')) + ' | HairGO Board';
+    $('#boardTitle').textContent = cleanTitle(board.name);
+    $('#boardBreadcrumb').textContent = cleanTitle(board.name);
     $('#boardDescription').textContent = board.description || 'Explore hairstyle ideas collected in this HairGO board.';
     const {data: pins, error} = await client.from('hairstyles')
       .select('id,title,category,description,media_path,media_type,rank,created_at')
@@ -44,12 +49,12 @@
       return;
     }
     grid.innerHTML = items.map((pin) =>
-      '<article class="pin-card"><a href="pin.html?id=' + encodeURIComponent(pin.id) + '" aria-label="Open ' + esc(pin.title) + '">' +
-      media(pin, '') + '<div class="pin-card-info"><h2>' + esc(pin.title) + '</h2><p>' +
+      '<article class="pin-card"><a href="pin.html?id=' + encodeURIComponent(pin.id) + '" aria-label="Open ' + esc(cleanTitle(pin.title)) + '">' +
+      media(pin, '') + '<div class="pin-card-info"><h2>' + esc(cleanTitle(pin.title)) + '</h2><p>' +
       esc(pin.description || 'Open this pin to see more.') + '</p></div></a></article>'
     ).join('');
     toc.innerHTML = items.map((pin) =>
-      '<li><a href="pin.html?id=' + encodeURIComponent(pin.id) + '">' + esc(pin.title) + '</a></li>'
+      '<li><a href="pin.html?id=' + encodeURIComponent(pin.id) + '">' + esc(cleanTitle(pin.title)) + '</a></li>'
     ).join('');
   }
   document.addEventListener('DOMContentLoaded', init);
