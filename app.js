@@ -88,18 +88,19 @@
     }
 
     ui.grid.innerHTML = topTen.map((style, index) => `
-      <article class="style-card">
-        <a class="style-media-link" href="pin.html?id=${encodeURIComponent(style.id)}" aria-label="Open ${escapeHTML(cleanTitle(style.title))}">
+      <article class="post-card style-card">
+        <a class="post-card-media style-media-link" href="pin.html?id=${encodeURIComponent(style.id)}" aria-label="Open ${escapeHTML(cleanTitle(style.title))}">
           <div class="style-media">
             ${mediaMarkup(style)}
             <span class="style-rank">NO. ${String(index + 1).padStart(2, '0')}</span>
             ${style.is_best ? '<span class="style-best">BEST LOOK ✦</span>' : ''}
           </div>
         </a>
-        <div class="style-info">
-          <span class="style-category">${escapeHTML(style.category)}</span>
-          <h3><a href="pin.html?id=${encodeURIComponent(style.id)}">${escapeHTML(cleanTitle(style.title))}</a></h3>
-          <p>${escapeHTML(style.description || 'A fresh HairGO look to inspire your next style.')}</p>
+        <div class="post-card-body style-info">
+          <p class="post-card-term style-category">${escapeHTML(style.category)}</p>
+          <h3 class="post-card-title"><a href="pin.html?id=${encodeURIComponent(style.id)}">${escapeHTML(cleanTitle(style.title))}</a></h3>
+          <p class="post-card-excerpt">${escapeHTML(style.description || 'A fresh HairGO look to inspire your next style.')}</p>
+          ${style.created_at ? `<p class="post-card-meta style-meta"><time datetime="${escapeHTML(String(style.created_at).slice(0, 10))}">${escapeHTML(new Date(style.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))}</time></p>` : ''}
           ${isAdmin ? `<button class="admin-delete" type="button" data-delete="${escapeHTML(style.id)}">Delete style ×</button>` : ''}
         </div>
       </article>`).join('');
@@ -108,9 +109,12 @@
   function renderCategoryFilters(styles) {
     const categories = [...new Set(styles.map((style) => String(style.category || '').trim()).filter(Boolean))]
       .sort((a, b) => a.localeCompare(b));
+    const countFor = (value) => value === 'all'
+      ? styles.length
+      : styles.filter((style) => String(style.category || '').trim().toLowerCase() === value).length;
     const buttons = [{ value: 'all', label: 'All styles' }, ...categories.map((value) => ({ value: value.toLowerCase(), label: value }))];
     ui.categoryFilters.innerHTML = buttons.map((item) => `
-      <button class="category-chip ${activeCategory === item.value ? 'active' : ''}" type="button" data-category="${escapeHTML(item.value)}" aria-pressed="${activeCategory === item.value}">${escapeHTML(item.label)}</button>`).join('');
+      <button class="category-chip ${activeCategory === item.value ? 'active' : ''}" type="button" data-category="${escapeHTML(item.value)}" aria-pressed="${activeCategory === item.value}">${escapeHTML(item.label)} <span class="count">${countFor(item.value)}</span></button>`).join('');
   }
 
   function renderAdminList(styles) {

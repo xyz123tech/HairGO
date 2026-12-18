@@ -14,20 +14,17 @@
       toggle.addEventListener('click', function () {
         var open = nav.classList.toggle('open');
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.textContent = open ? 'Close ✕' : 'Menu ☰';
       });
       nav.addEventListener('click', function (event) {
         if (event.target.closest('a')) {
           nav.classList.remove('open');
           toggle.setAttribute('aria-expanded', 'false');
-          toggle.textContent = 'Menu ☰';
         }
       });
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && nav.classList.contains('open')) {
           nav.classList.remove('open');
           toggle.setAttribute('aria-expanded', 'false');
-          toggle.textContent = 'Menu ☰';
           toggle.focus();
         }
       });
@@ -44,6 +41,19 @@
         if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
+
+    /* Back-to-top button (NailHalo footer chrome) */
+    var backToTop = document.querySelector('[data-back-to-top]');
+    if (backToTop) {
+      var onScroll = function () {
+        backToTop.classList.toggle('visible', window.scrollY > 600);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     /* If the featured hero photo fails, reveal the designed fallback */
     var heroImage = document.querySelector('.hero-feature-image');

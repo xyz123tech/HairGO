@@ -2,16 +2,16 @@
   <title id="title">HairGO</title>
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2e2623"/>
-      <stop offset="1" stop-color="#241d1b"/>
+      <stop offset="0" stop-color="#2C2723"/>
+      <stop offset="1" stop-color="#2C2723"/>
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="92" height="92" rx="22" fill="url(#tile)"/>
-  <path d="M22 78V46a26 26 0 0 1 52 0v32" fill="none" stroke="#c46a8a" stroke-width="2.5" opacity=".65"/>
+  <path d="M22 78V46a26 26 0 0 1 52 0v32" fill="none" stroke="#BE185D" stroke-width="2.5" opacity=".65"/>
   <!-- Braided H monogram -->
-  <path d="M34 25v46" fill="none" stroke="#faf6f0" stroke-width="7" stroke-linecap="round"/>
-  <path d="M62 25v46" fill="none" stroke="#faf6f0" stroke-width="7" stroke-linecap="round"/>
-  <path d="M34 48c9-10 19 10 28 0" fill="none" stroke="#c46a8a" stroke-width="6" stroke-linecap="round"/>
-  <path d="M34 48c9 10 19-10 28 0" fill="none" stroke="#f3e0d7" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
-  <path d="M74 17l1.8 4.7L80.5 23.5l-4.7 1.8L74 30l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#f3e0d7"/>
+  <path d="M34 25v46" fill="none" stroke="#FBF8F3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M62 25v46" fill="none" stroke="#FBF8F3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M34 48c9-10 19 10 28 0" fill="none" stroke="#BE185D" stroke-width="6" stroke-linecap="round"/>
+  <path d="M34 48c9 10 19-10 28 0" fill="none" stroke="#FBEAF2" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
+  <path d="M74 17l1.8 4.7L80.5 23.5l-4.7 1.8L74 30l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#FBEAF2"/>
 </svg>

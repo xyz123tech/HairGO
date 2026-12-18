@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf6f0">
+  <meta name="theme-color" content="#FBF8F3">
   <title>HairGO — Hairstyle Inspiration &amp; Your Next Look</title>
   <meta name="description" content="HairGO is your daily dose of hair inspiration. Explore editor-curated hairstyle boards, trending braids, bridal updos and fresh ideas — and save your next salon look.">
   <link rel="canonical" href="https://hairgo123.pages.dev/">
@@ -22,74 +22,63 @@
   <meta name="twitter:image" content="https://oglthdlmjknsukazahkq.supabase.co/storage/v1/object/public/hairgo-media/b5c887b4-d1a1-471e-81e8-2a23de1c42e0-Red-Hair-Braided-Updo-_-Rose-Braid-Hairstyle-_-HairGO.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://oglthdlmjknsukazahkq.supabase.co">
   <link rel="preload" as="image" href="https://oglthdlmjknsukazahkq.supabase.co/storage/v1/object/public/hairgo-media/b5c887b4-d1a1-471e-81e8-2a23de1c42e0-Red-Hair-Braided-Updo-_-Rose-Braid-Hairstyle-_-HairGO.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261218-1">
+  <link rel="stylesheet" href="styles.css?v=20261218-2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="announcement"><span class="announcement-dot" aria-hidden="true"></span>Fresh looks, curated by our editors · <a href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Follow on Pinterest</a></div>
-
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="HairGO home">
-      <img class="brand-image" src="assets/logo.svg" alt="" width="46" height="46">
-      <span class="brand-wordmark"><span class="brand-name">Hair<em>GO</em></span><span class="brand-tag">Find your next look</span></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu ☰</button>
-    <nav class="header-nav" id="primaryNav" aria-label="Main navigation">
-      <a href="#top10">Hairstyles</a>
-      <a href="#boards">Boards</a>
-      <a href="#hair-help">Hair Help</a>
-      <a href="contact.html">Contact</a>
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="HairGO home">
+        <img class="brand-image" src="assets/logo.svg" alt="" width="40" height="40">
+        <span class="brand-wordmark"><span class="brand-name">Hair<em>GO</em></span><span class="brand-tag">Find your next look</span></span>
+      </a>
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="#top" aria-current="page">Home</a></li>
+          <li><a href="index.html#top10">Hairstyles</a></li>
+          <li><a href="index.html#boards">Boards</a></li>
+          <li><a href="index.html#hair-help">Hair Help</a></li>
+          <li><a href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+        </ul>
+      </nav>
       <div class="header-actions">
-        <label class="header-search" for="searchInput"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search hairstyles" autocomplete="off" aria-label="Search hairstyles"></label>
+        <label class="header-search" for="searchInput"><input id="searchInput" type="search" placeholder="Search hairstyles" autocomplete="off" aria-label="Search hairstyles"><span class="search-icon" aria-hidden="true">⌕</span></label>
         <a class="admin-open" id="loginLink" href="auth.html?mode=login">Log in</a><a class="admin-open signup-cta" id="signupLink" href="auth.html?mode=signup">Sign up</a><a class="admin-open" id="accountLink" href="auth.html?mode=login" hidden>My account</a><button class="admin-open" id="adminPanelToggle" type="button" hidden aria-expanded="false" aria-controls="adminPanel">Admin Panel</button>
       </div>
-    </nav>
+      <button class="nav-toggle menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">The HairGO Edit · Hair Inspiration Daily</p>
-          <h1>Find the look<br>that feels <em>like you.</em></h1>
-          <p class="hero-description">Your daily dose of hair inspiration. Explore editor-curated boards and our ranked edit of trending hairstyles — then save the one you'll show your stylist.</p>
-          <div class="hero-ctas">
-            <a class="primary-link" href="#top10">Explore hairstyles <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost" href="#boards">Browse boards</a>
-          </div>
-          <ul class="hero-points">
-            <li><strong>Curated</strong>Editor-picked boards</li>
-            <li><strong>Ranked</strong>The HairGO edit</li>
-            <li><strong>Saveable</strong>Pin every look</li>
-          </ul>
+    <section class="section hero" id="top">
+      <div class="container hero-inner">
+        <p class="kicker">HairGO</p>
+        <h1>Hairstyle ideas you will want to copy</h1>
+        <p class="hero-text">Braids, buns, bridal updos and more — browse HairGO boards, save the looks you love, and show your stylist exactly what you want.</p>
+        <div class="hero-ctas">
+          <a class="button" href="#top10">Browse hairstyles</a>
+          <a class="button btn-ghost" href="#boards">Explore boards</a>
         </div>
-        <div class="hero-art">
-          <div class="hero-frame">
-            <a class="hero-frame-link" href="pin.html?id=2ef152f4-cad1-4173-883f-57d638e6e021" aria-label="Open the featured look: Red Hair Rose Braid Hairstyle with Thin Accent Braids">
-              <img class="hero-feature-image" src="https://oglthdlmjknsukazahkq.supabase.co/storage/v1/object/public/hairgo-media/b5c887b4-d1a1-471e-81e8-2a23de1c42e0-Red-Hair-Braided-Updo-_-Rose-Braid-Hairstyle-_-HairGO.jpg" alt="Red hair rose braid hairstyle with thin accent braids" width="520" height="590" fetchpriority="high" decoding="async" onerror="this.classList.add('is-failed')">
-            </a>
-          </div>
-          <div class="hero-stamp" aria-hidden="true">New looks<br>weekly ✦</div>
-          <div class="hero-badge">
-            <span class="badge-label">Featured look</span>
-            <p>The red rose braid, with thin accent braids</p>
-          </div>
-        </div>
+        <figure class="hero-feature">
+          <a href="pin.html?id=2ef152f4-cad1-4173-883f-57d638e6e021" aria-label="Open the featured look: Red Hair Rose Braid Hairstyle with Thin Accent Braids">
+            <img class="hero-feature-image" src="https://oglthdlmjknsukazahkq.supabase.co/storage/v1/object/public/hairgo-media/b5c887b4-d1a1-471e-81e8-2a23de1c42e0-Red-Hair-Braided-Updo-_-Rose-Braid-Hairstyle-_-HairGO.jpg" alt="Red hair rose braid hairstyle with thin accent braids" width="520" height="590" fetchpriority="high" decoding="async" onerror="this.classList.add('is-failed')">
+          </a>
+          <figcaption><strong>Featured look</strong> — the red rose braid, with thin accent braids</figcaption>
+        </figure>
       </div>
-      <div class="hero-bottom" aria-hidden="true"><span>01 / Discover</span><span>Scroll to explore ↓</span></div>
     </section>
 
-    <section class="section search-section" aria-label="Search hairstyles"><div class="section-inner">
-      <div class="search-heading">
-        <div><p class="eyebrow">YOUR NEXT LOOK STARTS HERE</p><h2>What are you looking for?</h2></div>
-        <p>Search by hairstyle or category</p>
-      </div>
+    <section class="section" aria-label="Browse by category"><div class="container">
+      <h2 class="section-heading">Browse by category</h2>
       <p class="search-hint">Choose a category to explore the latest looks, or try a trending search.</p>
-      <div class="category-row" id="categoryFilters" aria-label="Filter by category">
+      <div class="category-row term-chips" id="categoryFilters" aria-label="Filter by category">
         <button class="category-chip active" type="button" data-category="all" aria-pressed="true">All styles</button>
       </div>
       <div class="trending" aria-label="Trending searches">
@@ -103,9 +92,20 @@
       </div>
     </div></section>
 
-    <section class="section boards-section" id="boards"><div class="section-inner">
+    <section class="section section-alt" id="top10"><div class="container">
       <div class="section-head">
-        <div><p class="eyebrow">Browse by board</p><h2>Find your next <em>inspiration.</em></h2><p class="lede">Collections gathered around a mood, an occasion, or a technique — open a board and save the looks you love.</p></div>
+        <div><p class="kicker">The HairGO Edit</p><h2>Latest hairstyles</h2></div>
+        <span class="result-count" id="resultCount">0 STYLES</span>
+      </div>
+      <div class="post-grid hair-grid" id="hairstyleGrid">
+        <div class="empty-state" id="galleryLoadingState"><span>✳</span><h3>Loading hairstyles…</h3><p>Connecting to the HairGO gallery.</p></div>
+      </div>
+      <p class="no-results" id="noResults" hidden>No hairstyles match your search. Try another category or keyword.</p>
+    </div></section>
+
+    <section class="section" id="boards"><div class="container">
+      <div class="section-head">
+        <div><p class="kicker">Browse by board</p><h2>Hairstyle boards</h2><p class="lede">Collections gathered around a mood, an occasion, or a technique — open a board and save the looks you love.</p></div>
         <span id="boardCount" class="board-count">0 BOARDS</span>
       </div>
       <div class="boards-grid" id="boardsGrid">
@@ -113,23 +113,11 @@
       </div>
     </div></section>
 
-    <section class="section top10-section" id="top10"><div class="section-inner">
-      <div class="section-topline"><span class="section-number">02</span><span class="eyebrow">The HairGO Edit</span><span class="topline-rule"></span><span class="list-note">Ranked by our editors</span></div>
-      <div class="list-heading">
-        <div><h2>The hairstyles <em>everyone’s saving.</em></h2><p>Our editor-ranked edit of the looks worth taking to your next appointment.</p></div>
-        <span class="result-count" id="resultCount">0 STYLES</span>
-      </div>
-      <div class="hair-grid" id="hairstyleGrid">
-        <div class="empty-state" id="galleryLoadingState"><span>✳</span><h3>Loading hairstyles…</h3><p>Connecting to the HairGO gallery.</p></div>
-      </div>
-      <p class="no-results" id="noResults" hidden>No hairstyles match your search. Try another category or keyword.</p>
-    </div></section>
-
-    <section class="section" id="hair-help" aria-labelledby="hairHelpTitle"><div class="section-inner">
+    <section class="section section-alt" id="hair-help" aria-labelledby="hairHelpTitle"><div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Hair Help</p>
-          <h2 id="hairHelpTitle">From inspiration<br>to <em>appointment.</em></h2>
+          <p class="kicker">Hair Help</p>
+          <h2 id="hairHelpTitle">Hair help, before you commit to the look</h2>
           <p class="lede">A beautiful photo is only the beginning. Here's how to turn a saved look into a result you'll actually love.</p>
         </div>
       </div>
@@ -165,26 +153,21 @@
           </ul>
         </article>
       </div>
-      <div class="pinterest-band">
-        <div>
-          <p class="eyebrow">HairGO on Pinterest</p>
-          <h3>Keep every look you love, <em>in one place.</em></h3>
-          <p>Follow HairGO on Pinterest for fresh boards and new hairstyle ideas as they're published.</p>
-        </div>
-        <a class="btn btn-rose" href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Follow HairGO ↗</a>
-      </div>
     </div></section>
 
-    <section class="quote-band">
-      <span class="quote-mark">“</span>
-      <p>Life isn’t perfect, but your hair can be.</p>
-      <span class="quote-credit">— THE HAIRGO MOOD</span>
+    <section class="section cta-band">
+      <div class="container cta-inner">
+        <p class="kicker">HairGO on Pinterest</p>
+        <h2>Keep every look you love, in one place</h2>
+        <p>Follow HairGO on Pinterest for fresh boards and new hairstyle ideas as they are published — ready to save and show your stylist.</p>
+        <p style="margin-top:1.75rem"><a class="button button-light" href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Follow HairGO on Pinterest ↗</a></p>
+      </div>
     </section>
   </main>
 
-  <section class="admin-panel" id="adminPanel" hidden aria-label="HairGO admin panel">
+  <section class="admin-panel" id="adminPanel" hidden aria-label="HairGO admin panel"><div class="container">
     <div class="admin-panel-head">
-      <div><p class="eyebrow">PRIVATE AREA</p><h2>HairGO <em>Studio.</em></h2><p class="admin-subtitle">Manage the hairstyles shown on your website.</p></div>
+      <div><p class="kicker">Private area</p><h2>HairGO Studio</h2><p class="admin-subtitle">Manage the hairstyles shown on your website.</p></div>
       <button class="text-button" id="closeAdmin" type="button" aria-label="Close admin panel">✕ Close</button>
     </div>
 
@@ -220,49 +203,47 @@
       </div>
       <div class="manage-card"><div class="manage-heading"><h3>Published images and videos</h3><span id="adminStyleCount">0 items</span></div><div id="adminStyleList" class="admin-style-list"><p class="muted">No pins uploaded yet.</p></div></div>
     </div>
-  </section>
+  </div></section>
 
   <dialog id="boardEditDialog" class="hairgo-edit-dialog"><form id="boardEditForm" class="upload-form"><div class="manage-heading"><h3>Edit board</h3><button type="button" class="text-button" data-close-dialog="boardEditDialog">✕ Close</button></div><input id="editBoardId" type="hidden"><label>Board name<input id="editBoardName" maxlength="80" required></label><label>Board description<textarea id="editBoardDescription" maxlength="300" rows="3"></textarea></label><label>Change thumbnail<input id="editBoardThumbnail" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>Leave empty to keep the current thumbnail.</small></label><button class="dark-button" type="submit">Save board changes</button><p id="editBoardMessage" class="form-message" role="status"></p></form></dialog><dialog id="styleEditDialog" class="hairgo-edit-dialog"><form id="styleEditForm" class="upload-form"><div class="manage-heading"><h3>Edit image / video</h3><button type="button" class="text-button" data-close-dialog="styleEditDialog">✕ Close</button></div><input id="editStyleId" type="hidden"><label>Title<input id="editStyleTitle" maxlength="90" required></label><label>Description<textarea id="editStyleDescription" maxlength="300" rows="3"></textarea></label><label>Board<select id="editStyleBoard" required></select></label><label>Display rank<input id="editStyleRank" type="number" min="1" max="100" required></label><label class="best-check"><input id="editStyleBest" type="checkbox"><span>Set as Best Hairstyle</span></label><label>Replace photo / video (optional)<input id="editStyleFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"><small>Leave empty to keep the existing media.</small></label><button class="dark-button" type="submit">Save image changes</button><p id="editStyleMessage" class="form-message" role="status"></p></form></dialog>
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div>
-          <a class="brand footer-brand" href="#top" aria-label="HairGO home">
-            <img class="brand-image" src="assets/logo.svg" alt="" width="46" height="46" loading="lazy">
-            <span class="brand-wordmark"><span class="brand-name">Hair<em>GO</em></span><span class="brand-tag">Find your next look</span></span>
-          </a>
-          <p class="footer-blurb">Made for every version of you. Editor-curated hairstyle inspiration, boards worth saving, and looks worth showing your stylist.</p>
-        </div>
-        <nav class="footer-col" aria-label="Explore">
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="#top10">Hairstyles</a></li>
-            <li><a href="#boards">Boards</a></li>
-            <li><a href="#hair-help">Hair Help</a></li>
-          </ul>
-        </nav>
-        <nav class="footer-col" aria-label="Company">
-          <h4>HairGO</h4>
-          <ul>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
-          </ul>
-        </nav>
-        <nav class="footer-col" aria-label="Follow HairGO">
-          <h4>Follow</h4>
-          <ul>
-            <li><a class="footer-pinterest" href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a></li>
-            <li><a href="auth.html?mode=signup">Create an account</a></li>
-            <li><a href="auth.html?mode=login">Log in</a></li>
-          </ul>
-        </nav>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="HairGO home">
+          <img class="brand-image" src="assets/logo.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="brand-name">Hair<em>GO</em></span>
+        </a>
+        <p class="footer-tagline">Find your next look.</p>
+        <p class="footer-about">HairGO collects hairstyle inspiration in boards you can browse and save — braids, buns, bridal updos and everyday looks worth showing your stylist.</p>
       </div>
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> HairGO</span>
-        <span>Your style, your signature</span>
+      <nav class="footer-col" aria-label="Footer">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#top10">Hairstyles</a></li>
+          <li><a href="index.html#boards">Boards</a></li>
+          <li><a href="index.html#hair-help">Hair Help</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul class="social-list">
+          <li><a href="https://www.pinterest.com/HairGO123/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a></li>
+          <li><a href="auth.html?mode=signup">Create an account</a></li>
+          <li><a href="auth.html?mode=login">Log in</a></li>
+        </ul>
+        <h4 style="margin-top:1.5rem">Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
       </div>
     </div>
+    <div class="container footer-legal">
+      <p>© <span id="year"></span> HairGO - All Rights Reserved</p>
+    </div>
+    <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </footer>
 
   <script>
@@ -276,9 +257,9 @@
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="window.HAIRGO_SCRIPT_LOAD_ERROR('the Supabase library')"></script>
-  <script src="supabase-config.js?v=20261218-1" onerror="window.HAIRGO_SCRIPT_LOAD_ERROR('the Supabase configuration')"></script>
-  <script src="app.js?v=20261218-1" onerror="window.HAIRGO_SCRIPT_LOAD_ERROR('the hairstyle gallery code')"></script>
-  <script src="boards.js?v=20261218-1" onerror="window.HAIRGO_SCRIPT_LOAD_ERROR('the hairstyle boards code')"></script>
-  <script src="site.js?v=20261218-1" defer></script>
+  <script src="supabase-config.js?v=20261218-2" onerror="window.HAIRGO_SCRIPT_LOAD_ERROR('the Supabase configuration')"></script>
+  <script src="app.js?v=20261218-2" onerror="window.HAIRGO_SCRIPT_LOAD_ERROR('the hairstyle gallery code')"></script>
+  <script src="boards.js?v=20261218-2" onerror="window.HAIRGO_SCRIPT_LOAD_ERROR('the hairstyle boards code')"></script>
+  <script src="site.js?v=20261218-2" defer></script>
 </body>
 </html>

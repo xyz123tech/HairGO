@@ -35,7 +35,10 @@
     $('#pinTitle').textContent = cleanTitle(pin.title);
     $('#pinDescription').textContent = pin.description || 'A hairstyle idea saved in the HairGO inspiration collection.';
     $('#pinCategory').textContent = pin.category || 'Hair inspiration';
-    $('#pinDate').textContent = pin.created_at ? new Date(pin.created_at).toLocaleDateString() : '—';
+    if ($('#pinCategoryCell')) $('#pinCategoryCell').textContent = pin.category || 'Hair inspiration';
+    $('#pinDate').textContent = pin.created_at
+      ? new Date(pin.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+      : '—';
     $('#pinImagePanel').innerHTML = media(pin);
     const permalink = window.location.href;
     $('#pinPermalink').value = permalink;
@@ -59,7 +62,13 @@
         '<li><a href="pin.html?id=' + encodeURIComponent(item.id) + '"' + (item.id === pin.id ? ' aria-current="page"' : '') + '>' + esc(cleanTitle(item.title)) + '</a></li>'
       ).join('') || '<li><a href="index.html#boards">Back to all boards</a></li>';
     }
-    $('#copyPinLink').addEventListener('click', async () => {
+    const shareLink = $('#pinPinterestShare');
+    if (shareLink && pin.media_type !== 'video') {
+      const mediaUrl = client.storage.from('hairgo-media').getPublicUrl(pin.media_path).data.publicUrl;
+      shareLink.href = 'https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(permalink) +
+        '&media=' + encodeURIComponent(mediaUrl) + '&description=' + encodeURIComponent(cleanTitle(pin.title));
+    }
+    const copyHandler = async () => {
       try {
         await navigator.clipboard.writeText(permalink);
         $('#pinStatus').textContent = 'Pin link copied.';
@@ -68,7 +77,9 @@
         $('#pinPermalink').select();
         $('#pinStatus').textContent = 'Select the link and copy it.';
       }
-    });
+    };
+    $('#copyPinLink').addEventListener('click', copyHandler);
+    if ($('#copyPinLink2')) $('#copyPinLink2').addEventListener('click', copyHandler);
   }
   document.addEventListener('DOMContentLoaded', init);
 })();

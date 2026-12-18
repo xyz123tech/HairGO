@@ -52,8 +52,9 @@
               : '<div class="board-cover board-cover-empty"><span>✦</span></div>';
           const n = pins.filter((p) => p.board_id === b.id).length;
           return '<a class="board-card" href="board.html?slug=' + encodeURIComponent(b.slug) + '">' + cover +
-            '<div class="board-card-info"><div><h3>' + escapeHTML(cleanTitle(b.name)) + '</h3><p>' +
-            escapeHTML(b.description || 'Explore this HairGO collection.') + '</p></div><span>' + n + '</span></div></a>';
+            '<div class="board-card-info"><p class="board-card-term">Board</p><h3>' + escapeHTML(cleanTitle(b.name)) + '</h3><p>' +
+            escapeHTML(b.description || 'Explore this HairGO collection.') + '</p>' +
+            '<p class="board-card-meta"><span class="count">' + n + '</span> ' + (n === 1 ? 'hairstyle' : 'hairstyles') + '</p></div></a>';
         }).join('');
       }
     }

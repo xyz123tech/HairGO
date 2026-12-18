@@ -49,9 +49,14 @@
       return;
     }
     grid.innerHTML = items.map((pin) =>
-      '<article class="pin-card"><a href="pin.html?id=' + encodeURIComponent(pin.id) + '" aria-label="Open ' + esc(cleanTitle(pin.title)) + '">' +
-      media(pin, '') + '<div class="pin-card-info"><h2>' + esc(cleanTitle(pin.title)) + '</h2><p>' +
-      esc(pin.description || 'Open this pin to see more.') + '</p></div></a></article>'
+      '<article class="post-card pin-card"><a class="post-card-media" href="pin.html?id=' + encodeURIComponent(pin.id) + '" aria-label="Open ' + esc(cleanTitle(pin.title)) + '">' +
+      media(pin, '') + '</a><div class="post-card-body pin-card-info">' +
+      (pin.category ? '<p class="post-card-term">' + esc(pin.category) + '</p>' : '') +
+      '<h2 class="post-card-title"><a href="pin.html?id=' + encodeURIComponent(pin.id) + '">' + esc(cleanTitle(pin.title)) + '</a></h2>' +
+      '<p class="post-card-excerpt">' + esc(pin.description || 'Open this pin to see more.') + '</p>' +
+      (pin.created_at ? '<p class="post-card-meta"><time datetime="' + esc(String(pin.created_at).slice(0, 10)) + '">' +
+        esc(new Date(pin.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) + '</time></p>' : '') +
+      '</div></article>'
     ).join('');
     toc.innerHTML = items.map((pin) =>
       '<li><a href="pin.html?id=' + encodeURIComponent(pin.id) + '">' + esc(cleanTitle(pin.title)) + '</a></li>'

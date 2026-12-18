@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
   <title id="title">HairGO</title>
-  <rect x="2" y="2" width="92" height="92" rx="22" fill="#7e2144"/>
+  <rect x="2" y="2" width="92" height="92" rx="22" fill="#BE185D"/>
   <!-- Braided H monogram, bold enough to read at favicon size -->
-  <path d="M33 23v50" fill="none" stroke="#faf6f0" stroke-width="10" stroke-linecap="round"/>
-  <path d="M63 23v50" fill="none" stroke="#faf6f0" stroke-width="10" stroke-linecap="round"/>
-  <path d="M33 48c10-11 20 11 30 0" fill="none" stroke="#f3e0d7" stroke-width="8" stroke-linecap="round"/>
-  <path d="M33 48c10 11 20-11 30 0" fill="none" stroke="#c46a8a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M33 23v50" fill="none" stroke="#FBF8F3" stroke-width="10" stroke-linecap="round"/>
+  <path d="M63 23v50" fill="none" stroke="#FBF8F3" stroke-width="10" stroke-linecap="round"/>
+  <path d="M33 48c10-11 20 11 30 0" fill="none" stroke="#FBEAF2" stroke-width="8" stroke-linecap="round"/>
+  <path d="M33 48c10 11 20-11 30 0" fill="none" stroke="#F3EDE3" stroke-width="4.5" stroke-linecap="round"/>
 </svg>
