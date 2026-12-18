@@ -3,29 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Log in or create your HairGO account.">
+  <meta name="theme-color" content="#FBF8F3">
   <title>Log in or Sign up — HairGO</title>
+  <meta name="description" content="Log in or create your HairGO account to explore and save your next hairstyle.">
+  <link rel="canonical" href="https://hairgo123.pages.dev/auth.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HairGO">
+  <meta property="og:title" content="Log in or Sign up — HairGO">
+  <meta property="og:description" content="Log in or create your HairGO account to explore and save your next hairstyle.">
+  <meta property="og:url" content="https://hairgo123.pages.dev/auth.html">
+  <meta property="og:image" content="https://oglthdlmjknsukazahkq.supabase.co/storage/v1/object/public/hairgo-media/b5c887b4-d1a1-471e-81e8-2a23de1c42e0-Red-Hair-Braided-Updo-_-Rose-Braid-Hairstyle-_-HairGO.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="Glossy%20HairGO%20Neon%20Logo.png">
-  <link rel="apple-touch-icon" href="Glossy%20HairGO%20Neon%20Logo.png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=20261218-3">
+  <link rel="stylesheet" href="auth.css?v=20261218-3">
 </head>
 <body class="auth-page">
-  <div class="announcement"><span class="announcement-dot"></span> YOUR STYLE, YOUR SIGNATURE</div>
-  <header class="auth-header">
-    <a class="brand" href="index.html" aria-label="HairGO home">
-      <img class="brand-image" src="Glossy%20HairGO%20Neon%20Logo.png" alt="HairGO">
-    </a>
-    <a class="back-home" href="index.html">← Back to HairGO</a>
+  <header class="site-header auth-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="HairGO home">
+        <img class="brand-image" src="assets/logo.svg" alt="" width="40" height="40">
+        <span class="brand-wordmark"><span class="brand-name">Hair<em>GO</em></span><span class="brand-tag">Find your next look</span></span>
+      </a>
+      <a class="back-home" href="index.html">← Back to HairGO</a>
+    </div>
   </header>
 
-  <main class="auth-main">
+  <main class="auth-main" id="main">
     <section class="auth-card" aria-labelledby="authTitle">
-      <p class="eyebrow">WELCOME TO HAIRGO</p>
+      <p class="kicker">Welcome to HairGO</p>
       <h1 id="authTitle">Welcome back to HairGO.</h1>
       <p class="auth-intro" id="authIntro">Log in to continue exploring your style.</p>
 
@@ -80,14 +89,15 @@
     </section>
 
     <aside class="auth-aside">
-      <span class="aside-mark">HG</span>
+      <span class="aside-mark">HairGO</span>
       <p>Every day is a good hair day waiting to happen.</p>
-      <span class="aside-caption">FIND YOUR STYLE. OWN YOUR LOOK.</span>
+      <span class="aside-caption">Hairstyle ideas you will want to copy</span>
     </aside>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="auth.js"></script>
+  <script src="supabase-config.js?v=20261218-3"></script>
+  <script src="auth.js?v=20261218-3"></script>
+  <script src="site.js?v=20261218-3" defer></script>
 </body>
 </html>

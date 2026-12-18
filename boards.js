@@ -6,6 +6,11 @@
   const db = window.supabase.createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY);
   const $ = (s) => document.querySelector(s);
   const escapeHTML = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cleanTitle = (v) => {
+    let t = String(v || '').trim(); let prev;
+    do { prev = t; t = t.replace(/\s*(?:\||[-\u2013\u2014])\s*HairGO\s*$/i, '').trim(); } while (t !== prev);
+    return t;
+  };
   const slugify = (v) => String(v || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70);
   let boards = [];
   let pins = [];
@@ -28,7 +33,7 @@
     const src = escapeHTML(publicUrl(pin.media_path));
     return pin.media_type === 'video'
       ? '<video src="' + src + '" muted loop autoplay playsinline preload="metadata"></video>'
-      : '<img src="' + src + '" alt="" loading="lazy">';
+      : '<img src="' + src + '" alt="" loading="lazy" decoding="async">';
   }
   function renderBoards() {
     window.HAIRGO_BOARDS = boards;
@@ -40,15 +45,16 @@
         grid.innerHTML = boards.map((b) => {
           const items = pins.filter((p) => p.board_id === b.id).slice(0, 4);
           const cover = b.thumbnail_path
-            ? '<div class="board-cover single-cover"><div class="board-cover-item"><img src="' + escapeHTML(publicUrl(b.thumbnail_path)) + '" alt="' + escapeHTML(b.name) + '" loading="lazy"></div></div>'
+            ? '<div class="board-cover single-cover"><div class="board-cover-item"><img src="' + escapeHTML(publicUrl(b.thumbnail_path)) + '" alt="' + escapeHTML(cleanTitle(b.name)) + '" loading="lazy" decoding="async"></div></div>'
             : items.length
               ? '<div class="board-cover ' + (items.length === 1 ? 'single-cover' : '') + '">' +
                 items.map((p) => '<div class="board-cover-item">' + thumb(p) + '</div>').join('') + '</div>'
               : '<div class="board-cover board-cover-empty"><span>✦</span></div>';
           const n = pins.filter((p) => p.board_id === b.id).length;
           return '<a class="board-card" href="board.html?slug=' + encodeURIComponent(b.slug) + '">' + cover +
-            '<div class="board-card-info"><div><h3>' + escapeHTML(b.name) + '</h3><p>' +
-            escapeHTML(b.description || 'Explore this HairGO collection.') + '</p></div><span>' + n + '</span></div></a>';
+            '<div class="board-card-info"><p class="board-card-term">Board</p><h3>' + escapeHTML(cleanTitle(b.name)) + '</h3><p>' +
+            escapeHTML(b.description || 'Explore this HairGO collection.') + '</p>' +
+            '<p class="board-card-meta"><span class="count">' + n + '</span> ' + (n === 1 ? 'hairstyle' : 'hairstyles') + '</p></div></a>';
         }).join('');
       }
     }
@@ -74,7 +80,7 @@
       const action = admin
         ? '<div class="admin-row-actions"><button type="button" data-board-edit="' + escapeHTML(b.id) + '">Edit board</button><button type="button" data-board-delete="' + escapeHTML(b.id) + '">Delete board ×</button></div>'
         : '';
-      return '<div class="admin-board-row"><div><strong>' + escapeHTML(b.name) + '</strong><small>' +
+      return '<div class="admin-board-row"><div><strong>' + escapeHTML(cleanTitle(b.name)) + '</strong><small>' +
         n + ' pins · <a href="board.html?slug=' + encodeURIComponent(b.slug) + '" target="_blank" rel="noopener">Open board ↗</a></small></div>' +
         action + '</div>';
     }).join('');
