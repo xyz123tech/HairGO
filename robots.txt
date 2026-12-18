@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /auth.html
+
+Sitemap: https://hairgo123.pages.dev/sitemap.xml
