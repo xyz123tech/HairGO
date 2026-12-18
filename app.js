@@ -97,7 +97,6 @@
           </div>
         </a>
         <div class="post-card-body style-info">
-          <p class="post-card-term style-category">${escapeHTML(style.category)}</p>
           <h3 class="post-card-title"><a href="pin.html?id=${encodeURIComponent(style.id)}">${escapeHTML(cleanTitle(style.title))}</a></h3>
           <p class="post-card-excerpt">${escapeHTML(style.description || 'A fresh HairGO look to inspire your next style.')}</p>
           ${style.created_at ? `<p class="post-card-meta style-meta"><time datetime="${escapeHTML(String(style.created_at).slice(0, 10))}">${escapeHTML(new Date(style.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))}</time></p>` : ''}

@@ -34,8 +34,6 @@
     if (error || !pin) return fail('This pin does not exist or is not available.');
     $('#pinTitle').textContent = cleanTitle(pin.title);
     $('#pinDescription').textContent = pin.description || 'A hairstyle idea saved in the HairGO inspiration collection.';
-    $('#pinCategory').textContent = pin.category || 'Hair inspiration';
-    if ($('#pinCategoryCell')) $('#pinCategoryCell').textContent = pin.category || 'Hair inspiration';
     $('#pinDate').textContent = pin.created_at
       ? new Date(pin.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
       : '—';

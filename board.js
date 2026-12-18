@@ -51,7 +51,6 @@
     grid.innerHTML = items.map((pin) =>
       '<article class="post-card pin-card"><a class="post-card-media" href="pin.html?id=' + encodeURIComponent(pin.id) + '" aria-label="Open ' + esc(cleanTitle(pin.title)) + '">' +
       media(pin, '') + '</a><div class="post-card-body pin-card-info">' +
-      (pin.category ? '<p class="post-card-term">' + esc(pin.category) + '</p>' : '') +
       '<h2 class="post-card-title"><a href="pin.html?id=' + encodeURIComponent(pin.id) + '">' + esc(cleanTitle(pin.title)) + '</a></h2>' +
       '<p class="post-card-excerpt">' + esc(pin.description || 'Open this pin to see more.') + '</p>' +
       (pin.created_at ? '<p class="post-card-meta"><time datetime="' + esc(String(pin.created_at).slice(0, 10)) + '">' +
