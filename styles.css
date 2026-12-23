@@ -89,16 +89,17 @@ h3{font-size:1.3rem}
 .count-pill,.board-count,.result-count{font-size:.85rem;font-weight:700;color:var(--accent);
   background:var(--accent-soft);border:1px solid var(--border);border-radius:999px;
   padding:.35rem 1rem;white-space:nowrap}
-.hero{text-align:center;background:var(--accent-soft)}
+.hero{text-align:center;background:var(--accent-soft);padding-block:3rem}
 .hero-inner{max-width:46rem;margin-inline:auto}
 .hero h1{margin-bottom:.5em}
 .hero-text,.hero-description{font-size:1.2rem;color:var(--muted);margin:0 auto 1.75rem;max-width:40rem}
 .hero-ctas{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
-.hero-feature{margin:2.75rem auto 0;max-width:44rem}
+.hero-feature{margin:1.75rem auto 0;max-width:36rem}
 .hero-feature a{display:block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);
   background:linear-gradient(155deg,var(--accent-soft),var(--surface) 55%,#EFC9D8)}
-.hero-feature img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 22%}
+.hero-feature img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
 .hero-feature img.is-failed{opacity:0}
+.hero-feature video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);border:1px solid var(--border);display:block}
 .hero-feature figcaption{margin-top:.75rem;font-size:.95rem;color:var(--muted)}
 .hero-feature figcaption strong{color:var(--text);font-family:var(--font-heading)}
 
